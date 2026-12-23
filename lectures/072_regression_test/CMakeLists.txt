@@ -11,3 +11,12 @@ add_executable(main
     main.c
     Frost.h Frost.c
 )
+
+# tests
+enable_testing()
+add_executable(test_Frost
+    test_Frost.c
+    Frost.h Frost.c
+)
+target_include_directories(test_Frost PRIVATE ../048_common)
+add_test(NAME test_Frost COMMAND test_Frost)
