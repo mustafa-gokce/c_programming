@@ -2,12 +2,14 @@
 #define TESTING_H
 
 #include <stdio.h>
+#include <string.h>
 
 /*
  * Check a value and tell its file and line when it is wrong.
  * The tested value stands first, the expected one behind it.
  */
 #define CHECK_INT(actual, expected) checkInt((actual), (expected), __FILE__, __LINE__)
+#define CHECK_TEXT(actual, expected) checkText((actual), (expected), __FILE__, __LINE__)
 
 static int checkCount = 0;  // checks that ran
 static int failedCount = 0; // checks that failed
@@ -15,7 +17,7 @@ static int failedCount = 0; // checks that failed
 /*
  * Check that two numbers are the same.
  */
-static void checkInt(const int actual, const int expected, const char file[], const int line)
+static inline void checkInt(const int actual, const int expected, const char file[], const int line)
 {
     ++checkCount;
     if (actual != expected) {
@@ -25,9 +27,24 @@ static void checkInt(const int actual, const int expected, const char file[], co
 }
 
 /*
+ * Check that two strings are the same.
+ */
+static inline void checkText(const char actual[],
+                             const char expected[],
+                             const char file[],
+                             const int line)
+{
+    ++checkCount;
+    if (strcmp(actual, expected) != 0) {
+        ++failedCount;
+        printf("%s:%d: failed: expected \"%s\", got \"%s\"\n", file, line, expected, actual);
+    }
+}
+
+/*
  * Print how many checks failed, return the result of the program.
  */
-static int testResult(void)
+static inline int testResult(void)
 {
     // show the numbers
     printf("checks: %d, failed: %d\n", checkCount, failedCount);
