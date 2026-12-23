@@ -1,5 +1,6 @@
 /*
  * Get the minutes since midnight.
+ * A time that no day has gives -1.
  */
 int getMinutes(int hour, int minute);
 
