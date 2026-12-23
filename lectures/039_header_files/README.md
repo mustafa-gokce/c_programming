@@ -9,17 +9,14 @@ The functions stand in `Minutes.c`, their declarations in `Minutes.h`.
 ```sh
 cmake -S . -B build
 cmake --build build
-gcc -std=c99 -pedantic-errors -Wall -Wextra -Werror=return-type -I../048_common \
-  test_Minutes.c Minutes.c -o test_Minutes
 ```
-
-In PowerShell type the last command on one line, without the `\`.
 
 ## Run
 
 ```sh
 ./build/main
-./test_Minutes
+cd build
+ctest --output-on-failure
 ```
 
 ## Output
@@ -31,8 +28,8 @@ In PowerShell type the last command on one line, without the `\`.
 25:00 gives -1
 ```
 
-The test prints:
+The tests end with this line:
 
 ```text
-checks: 4, failed: 0
+100% tests passed out of 1
 ```
