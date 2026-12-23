@@ -2,6 +2,7 @@
 #   path rule reason
 # The path is a file, a folder with / at the end, or a range of examples such as lectures/005-039/ that are older than a rule.
 # The rule is a number of docs/STYLE-C.md or docs/STYLE-CMAKE.md, or the word all for code in the style of others.
+lectures/073_addresses/ C-607 the addresses are given on as void *, which takes no const
 lectures/005-008/ C-607 const is taught in L015
 lectures/010-010/ C-607 const is taught in L015
 lectures/013-014/ C-607 const is taught in L015
