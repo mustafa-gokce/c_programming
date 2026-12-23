@@ -7,4 +7,8 @@ set(CMAKE_C_EXTENSIONS OFF)
 add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
 # program
-add_executable(main main.c)
+add_executable(main
+    main.c
+    ../048_common/Line.h ../048_common/Line.c
+)
+target_include_directories(main PRIVATE ../048_common)
