@@ -1,6 +1,7 @@
 # Read a line
 
-The program reads a name with `fgets` and prints it in a frame.
+The program reads names, line by line, and prints each one in a frame until the input
+ends.
 
 ## Build
 
@@ -15,13 +16,16 @@ cmake --build build
 ./build/main
 ```
 
+Ctrl+D ends the input on Ubuntu, Ctrl+Z and Enter on Windows.
+
 ## Output
 
-With one name typed:
+With one name typed, and then the end of the input:
 
 ```text
 Name: Ada Lovelace
 +--------------+
 | Ada Lovelace |
 +--------------+
+Name: 
 ```
