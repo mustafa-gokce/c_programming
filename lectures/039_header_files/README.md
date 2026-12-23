@@ -2,20 +2,24 @@
 
 The program works out the minutes between two times of a day.
 The functions stand in `Minutes.c`, their declarations in `Minutes.h`.
-`Day.h` has the length of a day.
+`Day.h` has the length of a day, and `test_Minutes.c` checks the functions.
 
 ## Build
 
 ```sh
 cmake -S . -B build
 cmake --build build
+gcc -std=c99 -pedantic-errors -Wall -Wextra -Werror=return-type test_Minutes.c Minutes.c -o test_Minutes
 ```
 
 ## Run
 
 ```sh
 ./build/main
+./test_Minutes
 ```
+
+The test prints nothing when its check is right.
 
 ## Output
 
