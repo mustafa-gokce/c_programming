@@ -7,13 +7,14 @@ The functions stand in `Minutes.c`, their declarations in `Minutes.h`.
 ## Build
 
 ```sh
-gcc -std=c99 -pedantic-errors -Wall -Wextra -Werror=return-type main.c Minutes.c -o main
+cmake -S . -B build
+cmake --build build
 ```
 
 ## Run
 
 ```sh
-./main
+./build/main
 ```
 
 ## Output
