@@ -22,3 +22,4 @@ lectures/048_common/testing.h C-301 a test needs only one include and no second 
 lectures/048_common/Line.h C-903 results as an enum are taught in L091, readLine gets them in L097
 lectures/051_arrays/too_far.c C-611 the 7 that becomes 10 stands in the loop
 lectures/058_arrays_exercise/test_Lockers.c T-111 CHECK_TRUE is written in L077
+lectures/063_strcmp/test_Answer.c T-111 CHECK_TRUE is written in L077
