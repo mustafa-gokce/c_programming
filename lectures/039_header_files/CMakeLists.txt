@@ -9,5 +9,6 @@ add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 # program
 add_executable(main
     main.c
+    Day.h
     Minutes.h Minutes.c
 )
