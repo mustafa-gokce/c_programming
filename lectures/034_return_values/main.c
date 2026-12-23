@@ -21,7 +21,7 @@ int main(void)
     const int start = getMinutes(9, 0);
     const int end = getMinutes(10, 30);
 
-    // one result goes into a call
+    // get the duration, both results go into the call
     const int duration = getDuration(start, end);
 
     // show the duration in two forms
