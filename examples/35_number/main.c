@@ -3,7 +3,7 @@
 #include "Line.h"
 #include "Number.h"
 
-// room for 18 characters, Enter, '\0'
+// room for 19 characters and '\0'
 #define LINE_SIZE 20
 
 int main(void)
