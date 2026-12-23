@@ -1,6 +1,6 @@
 #include "Rain.h"
 
-int getSum(int values[], const int count)
+int getSum(const int values[], const int count)
 {
     // add one value after the other
     int sum = 0;
@@ -10,7 +10,7 @@ int getSum(int values[], const int count)
     return sum;
 }
 
-int getLargest(int values[], const int count)
+int getLargest(const int values[], const int count)
 {
     // -1 stays when there is no value
     int largest = -1;
@@ -20,4 +20,15 @@ int getLargest(int values[], const int count)
         }
     }
     return largest;
+}
+
+void reverse(int values[], const int count)
+{
+    // swap in pairs, up to the middle
+    for (int index = 0; index < count / 2; ++index) {
+        const int other = count - 1 - index;
+        const int old = values[index];
+        values[index] = values[other];
+        values[other] = old;
+    }
 }
