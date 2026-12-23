@@ -21,6 +21,10 @@ int getMinutes(const int hour, const int minute)
 
 int getDuration(const int from, const int to)
 {
+    // over midnight, the end is on the next day
+    if (to < from) {
+        return to - from + MINUTES_OF_DAY;
+    }
     return to - from;
 }
 
