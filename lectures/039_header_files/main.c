@@ -14,7 +14,7 @@ int main(void)
 
     // show the duration in two forms
     printf("%d minutes\n", duration);
-    printf("%d h %d min\n", duration / 60, duration % 60);
+    printf("%d h %d min\n", duration / MINUTES_OF_HOUR, duration % MINUTES_OF_HOUR);
 
     // show what is left of the day
     const int left = MINUTES_OF_DAY - end;
