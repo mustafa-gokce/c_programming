@@ -1,6 +1,7 @@
 #ifndef TESTING_H
 #define TESTING_H
 
+#include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -10,6 +11,7 @@
  */
 #define CHECK_INT(actual, expected) checkInt((actual), (expected), __FILE__, __LINE__)
 #define CHECK_TEXT(actual, expected) checkText((actual), (expected), __FILE__, __LINE__)
+#define CHECK_TRUE(condition) checkTrue((condition), #condition, __FILE__, __LINE__)
 
 static int checkCount = 0;  // checks that ran
 static int failedCount = 0; // checks that failed
@@ -38,6 +40,21 @@ static inline void checkText(const char actual[],
     if (strcmp(actual, expected) != 0) {
         ++failedCount;
         printf("%s:%d: failed: expected \"%s\", got \"%s\"\n", file, line, expected, actual);
+    }
+}
+
+/*
+ * Check that a condition is true.
+ */
+static inline void checkTrue(const bool result,
+                             const char condition[],
+                             const char file[],
+                             const int line)
+{
+    ++checkCount;
+    if (!result) {
+        ++failedCount;
+        printf("%s:%d: failed: %s\n", file, line, condition);
     }
 }
 
