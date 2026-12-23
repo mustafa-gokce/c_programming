@@ -1,0 +1,27 @@
+# Findings of cppcheck that stay, one on each line: file, name of the finding, reason. They are read by tools/run_cppcheck.py.
+# The code is changed first; a line comes here only when a lecture shows this very thing, or when the language asks for it.
+lectures/017_if_statement/main.c knownConditionTrueFalse the lecture shows what true and false are, with two fixed values
+lectures/018_else_if/main.c knownConditionTrueFalse the weight is fixed, input comes in L019
+lectures/023_conditions_exercise/main.c staticFunction static is taught in L041
+lectures/031_loops_exercise/main.c knownConditionTrueFalse the month is fixed, the learner changes its constants
+lectures/032_functions/main.c staticFunction static is taught in L041
+lectures/033_function_parameters/main.c staticFunction static is taught in L041
+lectures/034_return_values/main.c staticFunction static is taught in L041
+lectures/036_pass_by_value/main.c staticFunction static is taught in L041
+lectures/051_arrays/too_far.c arrayIndexOutOfBounds the lecture shows this mistake
+lectures/055_array_parameters/Rain.c constParameter const at an array parameter is taught in L056
+lectures/073_addresses/main.c constVariable the addresses are given on as void *, which takes no const
+lectures/074_pointers/main.c constVariablePointer place writes through its address from L075 on
+lectures/105_memory_ownership/test_Copy.c unreadVariable the test changes the original to show that the copy stays
+lectures/135_bit_flags/main.c knownConditionTrueFalse the lecture follows one fixed value through each operator
+lectures/137_shift_and_mask/shift.c shiftTooManyBits the lecture shows this mistake
+lectures/148_number_types/main.c invalidPrintfArgType_uint cppcheck takes UINT_MAX for a number with a sign
+lectures/148_number_types/main.c knownConditionTrueFalse the lecture compares two fixed values with and without a sign
+lectures/156_short_forms/main.c badBitmaskCheck the short form stands beside the long one, both start at 0
+lectures/156_short_forms/main.c duplicateCondition the short form stands beside the long one
+case-studies/loan_list/src/Command.c constParameterCallback every command of the table has the same parameters
+case-studies/loan_list/src/List.c syntaxError cppcheck also tries LIST_TEST_REALLOC without a value, no build does that
+case-studies/loan_list/tests/test_Store.c unreadVariable the list of the test points to this array
+case-studies/memory_pool/main.c unusedStructMember the job only gives the union its size
+case-studies/memory_pool/include/Job.h unusedStructMember only the number is used, the other members give the job its size
+case-studies/memory_pool/src/Pool.c unusedStructMember the members only give the union its size and its alignment
