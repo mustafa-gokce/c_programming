@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+#include "Day.h"
 #include "Minutes.h"
 
 int main(void)
@@ -14,6 +15,10 @@ int main(void)
     // the answer in two forms
     printf("%d minutes\n", duration);
     printf("%d h %d min\n", duration / 60, duration % 60);
+
+    // what is left of the day
+    const int left = MINUTES_OF_DAY - end;
+    printf("%d minutes left\n", left);
 
     // there is no hour 25
     const int late = getMinutes(25, 0);
