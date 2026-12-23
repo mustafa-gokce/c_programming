@@ -1,6 +1,7 @@
 # Arrays as function parameters
 
-Functions get an array and its length, and work on the values.
+Functions get an array and its length, and work on the values. One of them changes the
+array of its caller.
 
 ## Build
 
