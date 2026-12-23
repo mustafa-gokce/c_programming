@@ -2,10 +2,11 @@
 
 int main(void)
 {
-    int eggCount = 100;
-    int boxSize = 6;
-    int boxCount = eggCount / boxSize;
-    int left = eggCount % boxSize;
-    printf("%d boxes, %d eggs left\n", boxCount, left);
+    // the size of a box is in eggs
+    const int eggCount = 100;
+    const int boxSize = 6;
+    const int fullBoxCount = eggCount / boxSize;
+    const int looseEggCount = eggCount % boxSize;
+    printf("%d boxes, %d eggs left\n", fullBoxCount, looseEggCount);
     return 0;
 }
