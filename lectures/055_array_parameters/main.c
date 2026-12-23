@@ -7,7 +7,7 @@
 int main(void)
 {
     // rain in mm, one value for each day
-    int rain[DAY_COUNT] = {4, 0, 12, 7, 0, 3, 9};
+    const int rain[DAY_COUNT] = {4, 0, 12, 7, 0, 3, 9};
 
     // print both results, each function gets array and count
     printf("sum: %d mm\n", getSum(rain, DAY_COUNT));
