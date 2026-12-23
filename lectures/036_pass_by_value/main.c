@@ -1,15 +1,9 @@
 #include <stdio.h>
 
-void swap(int first, int second)
-{
-    // exchange the two values
-    const int old = first;
-    first = second;
-    second = old;
-
-    // show that the values are swapped here
-    printf("swap: %d %d\n", first, second);
-}
+/*
+ * Swap two variables of the caller.
+ */
+static void swap(int *first, int *second);
 
 int main(void)
 {
@@ -18,10 +12,18 @@ int main(void)
     int right = 2;
     printf("main: %d %d\n", left, right);
 
-    // call swap, it gets copies of the values
-    swap(left, right);
+    // call swap, it gets two addresses
+    swap(&left, &right);
 
-    // show that left and right did not change
+    // show that left and right are swapped
     printf("main: %d %d\n", left, right);
     return 0;
+}
+
+static void swap(int *first, int *second)
+{
+    // exchange the two values
+    const int old = *first;
+    *first = *second;
+    *second = old;
 }
