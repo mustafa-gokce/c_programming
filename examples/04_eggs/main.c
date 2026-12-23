@@ -6,14 +6,16 @@ int main(void)
     const int boxSize = 6;
     int eggs = 0;
 
-    // ask, and calculate with a number
+    // ask, and stop without a number
     printf("How many eggs? ");
-    if (scanf("%d", &eggs) == 1) {
-        const int fullBoxes = eggs / boxSize;
-        const int eggsLeft = eggs % boxSize;
-        printf("%d boxes, %d eggs left\n", fullBoxes, eggsLeft);
-    } else {
-        printf("That is not a number.\n");
+    if (scanf("%d", &eggs) != 1) {
+        fprintf(stderr, "That is not a number.\n");
+        return 1;
     }
+
+    // calculate with the number
+    const int fullBoxes = eggs / boxSize;
+    const int eggsLeft = eggs % boxSize;
+    printf("%d boxes, %d eggs left\n", fullBoxes, eggsLeft);
     return 0;
 }
