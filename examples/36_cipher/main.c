@@ -3,8 +3,8 @@
 #include "Cipher.h"
 #include "Line.h"
 
-// room for 80 characters, Enter and '\0'
-#define LINE_SIZE 82
+// room for 80 characters and '\0'
+#define LINE_SIZE 81
 
 int main(void)
 {
