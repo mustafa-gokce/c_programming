@@ -2,18 +2,24 @@
 
 #include "Minutes.h"
 
+/*
+ * Check a value and tell its file and line when it is wrong.
+ * The tested value stands first, the expected one behind it.
+ */
+#define CHECK_INT(actual, expected) checkInt((actual), (expected), __FILE__, __LINE__)
+
 static int checkCount = 0;  // checks that ran
 static int failedCount = 0; // checks that failed
 
 /*
  * Check that two numbers are the same.
  */
-static void checkInt(const int actual, const int expected, const int line)
+static void checkInt(const int actual, const int expected, const char file[], const int line)
 {
     ++checkCount;
     if (actual != expected) {
         ++failedCount;
-        printf("line %d: failed: expected %d, got %d\n", line, expected, actual);
+        printf("%s:%d: failed: expected %d, got %d\n", file, line, expected, actual);
     }
 }
 
@@ -37,12 +43,12 @@ static int testResult(void)
 int main(void)
 {
     // check midnight, and half past one
-    checkInt(getMinutes(0, 0), 0, 40);
-    checkInt(getMinutes(1, 30), 90, 41);
+    CHECK_INT(getMinutes(0, 0), 0);
+    CHECK_INT(getMinutes(1, 30), 90);
 
     // check times that no day has
-    checkInt(getMinutes(25, 0), -1, 44);
-    checkInt(getMinutes(12, 60), -1, 45);
+    CHECK_INT(getMinutes(25, 0), -1);
+    CHECK_INT(getMinutes(12, 60), -1);
 
     // tell the result
     return testResult();
