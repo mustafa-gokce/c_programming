@@ -6,6 +6,11 @@
  */
 bool isTooHeavy(int weight);
 
+/*
+ * Check whether the three sides together are more than 115 cm.
+ */
+bool isTooLarge(int length, int width, int height);
+
 int main(void)
 {
     // weight in kilograms must be a number
@@ -40,13 +45,10 @@ int main(void)
         return 1;
     }
 
-    // add up the three sides
-    const int sideSum = length + width + height;
-
     // check the limits, 8 kg and 115 cm
     if (isTooHeavy(weight)) {
         printf("Too heavy.\n");
-    } else if (sideSum > 115) {
+    } else if (isTooLarge(length, width, height)) {
         printf("Too large.\n");
     } else {
         printf("Yes, you can take it.\n");
@@ -58,4 +60,13 @@ bool isTooHeavy(const int weight)
 {
     // expose whether the weight is above the limit
     return weight > 8;
+}
+
+bool isTooLarge(const int length, const int width, const int height)
+{
+    // add up the three sides
+    const int sideSum = length + width + height;
+
+    // expose whether the sum is above the limit
+    return sideSum > 115;
 }
