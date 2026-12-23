@@ -1,0 +1,8 @@
+# Places where a lecture has to show what a rule of the style forbids, one on each line:
+#   path rule reason
+# The path is a file, a folder with / at the end, or a range of examples such as examples/01-24/ that are older than a rule.
+# The rule is a number of docs/STYLE-C.md or docs/STYLE-CMAKE.md, or the word all for code in the style of others.
+examples/13-23/ C-302 static for functions of one file is taught in L041
+examples/20-23/ C-212 declarations before main are taught in L037
+examples/20-23/ C-309 the comment above a declaration is taught in L037
+examples/01-24/ C-611 names for numbers with #define are taught in L046
