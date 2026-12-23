@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 
-// room for the name, Enter and '\0'
+#include "Line.h"
+
+// room for 19 characters and '\0'
 #define NAME_SIZE 20
 
 /*
@@ -11,25 +13,27 @@ static void printBorder(int length);
 
 int main(void)
 {
-    // read a line, blanks included
+    // one badge for each name
     char name[NAME_SIZE] = "";
-    printf("Name: ");
-    if (fgets(name, NAME_SIZE, stdin) == NULL) {
-        fprintf(stderr, "No name.\n");
-        return 1;
+    int result = LINE_READ;
+    while (result != LINE_END) {
+        printf("Name: ");
+        result = readLine(name, NAME_SIZE, stdin);
+        if (result == LINE_TOO_LONG) {
+            fprintf(stderr, "Name too long.\n");
+        }
+
+        // the name in its frame
+        if (result == LINE_READ) {
+            const int length = (int) strlen(name);
+            printBorder(length);
+            printf("| %s |\n", name);
+            printBorder(length);
+        }
     }
 
-    // remove the new line at the end
-    int length = (int) strlen(name);
-    if (length > 0 && name[length - 1] == '\n') {
-        --length;
-        name[length] = '\0';
-    }
-
-    // the name in its frame
-    printBorder(length);
-    printf("| %s |\n", name);
-    printBorder(length);
+    // end the line of the last question
+    printf("\n");
     return 0;
 }
 
