@@ -12,6 +12,7 @@ int getMinutes(int hour, int minute);
 
 /*
  * Get the minutes from start to end.
+ * An end before the start is on the next day.
  */
 int getDuration(int from, int to);
 
