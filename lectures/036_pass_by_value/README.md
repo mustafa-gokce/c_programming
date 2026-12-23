@@ -1,7 +1,6 @@
-# Pass by value
+# Pass by value and swap
 
-The function `swap` gets copies of two numbers. It swaps the copies, and the variables
-of `main` stay.
+The function `swap` gets the addresses of two variables, so it can change them.
 
 ## Build
 
@@ -19,6 +18,5 @@ gcc -std=c99 -pedantic-errors -Wall -Wextra -Werror=return-type main.c -o main
 
 ```text
 main: 1 2
-swap: 2 1
-main: 1 2
+main: 2 1
 ```
