@@ -1,7 +1,7 @@
 # Integer division and remainder
 
-The program packs 100 eggs into boxes of six. `/` gives the full boxes and `%` gives the
-eggs that are left.
+The program packs the eggs that you type into boxes of six. `/` gives the full boxes and
+`%` gives the eggs that are left.
 
 ## Build
 
@@ -17,6 +17,9 @@ gcc -std=c99 -pedantic-errors -Wall -Wextra main.c -o main
 
 ## Output
 
+With `20` typed:
+
 ```text
-16 boxes, 4 eggs left
+How many eggs? 20
+3 boxes, 2 eggs left
 ```
