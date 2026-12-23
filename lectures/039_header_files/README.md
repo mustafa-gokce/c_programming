@@ -19,8 +19,6 @@ gcc -std=c99 -pedantic-errors -Wall -Wextra -Werror=return-type test_Minutes.c M
 ./test_Minutes
 ```
 
-The test prints nothing when its check is right.
-
 ## Output
 
 ```text
@@ -28,4 +26,10 @@ The test prints nothing when its check is right.
 1 h 30 min
 810 minutes left
 25:00 gives -1
+```
+
+The test prints:
+
+```text
+checks: 4, failed: 0
 ```
