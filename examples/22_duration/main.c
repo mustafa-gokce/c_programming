@@ -1,15 +1,14 @@
 #include <stdio.h>
 
-int getMinutes(const int hour, const int minute)
-{
-    const int minutes = hour * 60 + minute;
-    return minutes;
-}
+/*
+ * Get the minutes since midnight.
+ */
+int getMinutes(int hour, int minute);
 
-int getDuration(const int from, const int to)
-{
-    return to - from;
-}
+/*
+ * Get the minutes from start to end.
+ */
+int getDuration(int from, int to);
 
 int main(void)
 {
@@ -24,4 +23,15 @@ int main(void)
     printf("%d minutes\n", duration);
     printf("%d h %d min\n", duration / 60, duration % 60);
     return 0;
+}
+
+int getMinutes(const int hour, const int minute)
+{
+    const int minutes = hour * 60 + minute;
+    return minutes;
+}
+
+int getDuration(const int from, const int to)
+{
+    return to - from;
 }
