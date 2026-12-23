@@ -10,5 +10,4 @@ examples/23_swap/ C-309 the comment above a declaration is taught in L037
 examples/01-24/ C-611 names for numbers with #define are taught in L046
 examples/18_dice/ C-906 the throws differ from run to run, so the seed is the time
 examples/24_clock/Day.h C-301 a value in a header shows what the guard is for
-examples/24_clock/ T-104 the first test counts no checks yet, testResult comes in L045
 examples/24_clock/ M-403 the test is built by hand, it comes into CMakeLists.txt in L049
