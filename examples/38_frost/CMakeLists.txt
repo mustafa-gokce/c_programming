@@ -8,3 +8,9 @@ add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
 # program
 add_executable(main main.c Frost.c)
+
+# tests
+enable_testing()
+add_executable(test_Frost test_Frost.c Frost.c)
+target_include_directories(test_Frost PRIVATE ../common)
+add_test(NAME test_Frost COMMAND test_Frost)
