@@ -12,3 +12,13 @@ add_executable(main
     Day.h
     Minutes.h Minutes.c
 )
+
+# tests
+enable_testing()
+add_executable(test_Minutes
+    test_Minutes.c
+    Day.h
+    Minutes.h Minutes.c
+)
+target_include_directories(test_Minutes PRIVATE ../048_common)
+add_test(NAME test_Minutes COMMAND test_Minutes)
