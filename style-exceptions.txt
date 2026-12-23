@@ -19,3 +19,4 @@ lectures/039_header_files/ C-611 names for numbers with #define are taught in L0
 lectures/030_random_numbers/ C-906 the throws differ from run to run, so the seed is the time
 lectures/039_header_files/Day.h C-301 a value in a header shows what the guard is for
 lectures/039_header_files/ M-403 the test is built by hand, it comes into CMakeLists.txt in L049
+lectures/046_macros/ C-902 the lecture shows what a macro with a parameter is
