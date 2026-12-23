@@ -14,5 +14,9 @@ int main(void)
     // show the duration in two forms
     printf("%d minutes\n", duration);
     printf("%d h %d min\n", duration / 60, duration % 60);
+
+    // ask for a time that no day has
+    const int late = getMinutes(25, 0);
+    printf("25:00 gives %d\n", late);
     return 0;
 }
