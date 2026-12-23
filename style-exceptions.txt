@@ -18,3 +18,5 @@ lectures/024_while_loop/ C-603 ++ is taught in L025
 lectures/039_header_files/ C-611 names for numbers with #define are taught in L046
 lectures/030_random_numbers/ C-906 the throws differ from run to run, so the seed is the time
 lectures/039_header_files/Day.h C-301 a value in a header shows what the guard is for
+lectures/039_header_files/ T-104 the first test counts no checks yet, testResult comes in L045
+lectures/039_header_files/ M-403 the test is built by hand, it comes into CMakeLists.txt in L049
