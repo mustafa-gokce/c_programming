@@ -20,4 +20,5 @@ gcc -std=c99 -pedantic-errors -Wall -Wextra -Werror=return-type main.c Minutes.c
 ```text
 90 minutes
 1 h 30 min
+25:00 gives -1
 ```
