@@ -1,4 +1,10 @@
+#include <stdbool.h>
 #include <stdio.h>
+
+/*
+ * Check whether the bag is heavier than 8 kg.
+ */
+bool isTooHeavy(int weight);
 
 int main(void)
 {
@@ -38,7 +44,7 @@ int main(void)
     const int sideSum = length + width + height;
 
     // check the limits, 8 kg and 115 cm
-    if (weight > 8) {
+    if (isTooHeavy(weight)) {
         printf("Too heavy.\n");
     } else if (sideSum > 115) {
         printf("Too large.\n");
@@ -46,4 +52,10 @@ int main(void)
         printf("Yes, you can take it.\n");
     }
     return 0;
+}
+
+bool isTooHeavy(const int weight)
+{
+    // expose whether the weight is above the limit
+    return weight > 8;
 }
