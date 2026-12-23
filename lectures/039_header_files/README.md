@@ -9,8 +9,11 @@ The functions stand in `Minutes.c`, their declarations in `Minutes.h`.
 ```sh
 cmake -S . -B build
 cmake --build build
-gcc -std=c99 -pedantic-errors -Wall -Wextra -Werror=return-type test_Minutes.c Minutes.c -o test_Minutes
+gcc -std=c99 -pedantic-errors -Wall -Wextra -Werror=return-type -I../048_common \
+  test_Minutes.c Minutes.c -o test_Minutes
 ```
+
+In PowerShell type the last command on one line, without the `\`.
 
 ## Run
 
