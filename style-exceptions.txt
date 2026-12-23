@@ -10,3 +10,4 @@ lectures/032-036/ C-212 declarations before main are taught in L037
 lectures/032-036/ C-309 the comment above a declaration is taught in L037
 lectures/005-036/ C-611,C-911 names for numbers and texts with #define are taught in L046
 lectures/010-087/ C-618 += is taught in L101
+lectures/023_conditions_exercise/main.c C-617 four numbers are asked, a helper that also reports an error needs a pointer (L076)
