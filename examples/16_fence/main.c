@@ -13,7 +13,7 @@ int main(void)
         ++postCount;
     }
 
-    // all posts, also the one at the end
+    // the number of posts
     printf("%d posts\n", postCount);
     return 0;
 }
