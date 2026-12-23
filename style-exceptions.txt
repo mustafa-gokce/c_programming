@@ -11,4 +11,3 @@ examples/01-24/ C-611 names for numbers with #define are taught in L046
 examples/18_dice/ C-906 the throws differ from run to run, so the seed is the time
 examples/24_clock/Day.h C-301 a value in a header shows what the guard is for
 examples/25_replace/ C-902 the lecture shows what a macro with a parameter is
-examples/26_week/main.c C-611 the name DAY_COUNT for the number of days comes in L052
