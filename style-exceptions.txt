@@ -12,3 +12,4 @@ lectures/005-036/ C-611,C-911 names for numbers and texts with #define are taugh
 lectures/010-087/ C-618 += is taught in L101
 lectures/023_conditions_exercise/main.c C-617 four numbers are asked, a helper that also reports an error needs a pointer (L076)
 lectures/024_while_loop/ C-603 ++ is taught in L025
+lectures/030_random_numbers/ C-906 the throws differ from run to run, so the seed is the time
