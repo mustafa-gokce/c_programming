@@ -1,6 +1,6 @@
 # Pointers
 
-A pointer variable holds the address of another variable.
+A pointer variable holds an address, and `*` reads and writes what stands there.
 
 ## Build
 
@@ -20,6 +20,11 @@ One run as an example, the addresses are different on your computer:
 
 ```text
 score  7
-place  0x7ffe29f470ac
-&score 0x7ffe29f470ac
+place  0x7ffe97d24908
+&score 0x7ffe97d24908
+&place 0x7ffe97d24910
+*place 7
+score  8
+score  8
+*place 5
 ```
