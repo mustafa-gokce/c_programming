@@ -1,4 +1,4 @@
-# C Programming
+# C Programming: Beginner's Guide
 
 C from the first program to pointers, dynamic memory and files: the code of the course, one commit and one tag for each lecture.
 

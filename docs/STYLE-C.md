@@ -70,7 +70,7 @@ opens again follows the rules of that lecture.
 - C-302 **(tool)** A function that only one file uses is `static`: every function that is not in the header, and every
   function of a program but `main`.
 - C-303 **(tool)** A variable outside the functions is rare. It is `static`, or it is a table for the whole program: the header declares it
-  with `extern` and its size, `extern struct Plant garden[PLANT_COUNT];`, and the source of this header defines it once.
+  with `extern` and its size, `extern struct Machine machines[MACHINE_COUNT];`, and the source of this header defines it once.
 - C-304 **(tool)** A function without parameters has `(void)`. `()` would switch off the check of the arguments.
 - C-305 **(tool)** A pointer itself is never `const`: `const char *text`, not `const char *const text`.
 - C-306 A pointer to something that the function only reads points to `const`: `const char *text`.
