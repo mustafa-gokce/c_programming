@@ -1,0 +1,51 @@
+#include <stdio.h>
+
+int main(void)
+{
+    // kilograms and centimetres
+    int weight = 0;
+    int length = 0;
+    int width = 0;
+    int height = 0;
+
+    // ask for the weight
+    printf("Weight in kg? ");
+    if (scanf("%d", &weight) != 1) {
+        fprintf(stderr, "That is not a number.\n");
+        return 1;
+    }
+
+    // ask for the length
+    printf("Length in cm? ");
+    if (scanf("%d", &length) != 1) {
+        fprintf(stderr, "That is not a number.\n");
+        return 1;
+    }
+
+    // ask for the width
+    printf("Width in cm? ");
+    if (scanf("%d", &width) != 1) {
+        fprintf(stderr, "That is not a number.\n");
+        return 1;
+    }
+
+    // ask for the height
+    printf("Height in cm? ");
+    if (scanf("%d", &height) != 1) {
+        fprintf(stderr, "That is not a number.\n");
+        return 1;
+    }
+
+    // add up the three sides
+    const int sideSum = length + width + height;
+
+    // at most 8 kg and 115 cm
+    if (weight > 8) {
+        printf("Too heavy.\n");
+    } else if (sideSum > 115) {
+        printf("Too large.\n");
+    } else {
+        printf("Yes, you can take it.\n");
+    }
+    return 0;
+}
