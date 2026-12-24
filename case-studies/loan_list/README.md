@@ -27,15 +27,14 @@ A short session, the words behind `>` are typed:
 ```text
 > add anna drill 12
 > add ben tent 3
+> sort
 > list
- 1 anna         drill        day  12
- 2 ben          tent         day   3
-> export loans.bin
+ 1 ben          tent         day   3
+ 2 anna         drill        day  12
 > load damaged.txt
 Line 2 is wrong.
 > import nozero.bin
 Cannot read the file.
-> import loans.bin
 > quit
 ```
 
