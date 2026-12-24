@@ -23,3 +23,13 @@ enable_testing()
 add_executable(test_Game test_Game.c Game.c World.c)
 target_include_directories(test_Game PRIVATE ../../examples/common)
 add_test(NAME test_Game COMMAND test_Game)
+add_executable(test_Save
+    test_Save.c
+    Save.c
+    World.c
+    ../../examples/common/Line.c
+    ../../examples/common/Number.c
+    ../../examples/common/Words.c
+)
+target_include_directories(test_Save PRIVATE ../../examples/common)
+add_test(NAME test_Save COMMAND test_Save)
