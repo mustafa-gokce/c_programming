@@ -73,6 +73,11 @@ enable_testing()
 add_unit_test(test_Loan)
 add_unit_test(test_List)
 
+# test that compiles List.c itself, so it is not linked to the library
+add_executable(${PROJECT_NAME}_test_NoMemory tests/test_NoMemory.c)
+target_include_directories(${PROJECT_NAME}_test_NoMemory PRIVATE ../../lectures/048_common)
+add_test(NAME ${PROJECT_NAME}_test_NoMemory COMMAND ${PROJECT_NAME}_test_NoMemory)
+
 # show what was configured
 message(STATUS ">>> PROJECT_NAME : ${PROJECT_NAME}")
 message(STATUS ">>> PROJECT_VERSION : ${PROJECT_VERSION}")
