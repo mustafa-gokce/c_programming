@@ -15,4 +15,10 @@ enum DirectionType {
  */
 const char *getDirectionName(enum DirectionType direction);
 
+/*
+ * Get the opposite of a direction.
+ * A number that is no direction gives DIRECTION_COUNT.
+ */
+enum DirectionType getOppositeDirection(enum DirectionType direction);
+
 #endif // DIRECTIONS_DIRECTION_H
