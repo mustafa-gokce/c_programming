@@ -52,11 +52,39 @@ static void testInvalidLines(void)
     freeLoans(&list);
 }
 
+/*
+ * The command back counts from 1, and a wrong line removes nothing.
+ */
+static void testBack(void)
+{
+    // two loans, four wrong lines, then number 1
+    struct LoanList list = {0};
+    char lines[][LINE_SIZE] = {
+        "add anna drill 12",
+        "add ben tent 20",
+        "back",
+        "back x",
+        "back 0",
+        "back 3",
+        "back 1",
+    };
+    const int lineCount = (int) (sizeof(lines) / sizeof(lines[0]));
+    for (int index = 0; index < lineCount; ++index) {
+        runCommand(&list, lines[index]);
+    }
+
+    // only the loan of ben stays
+    CHECK_INT(1, list.count);
+    CHECK_TEXT("ben", list.loans[0].name);
+    freeLoans(&list);
+}
+
 int main(void)
 {
     // run the tests
     testAdd();
     testInvalidLines();
+    testBack();
 
     // the counts and the exit code
     return testResult();
