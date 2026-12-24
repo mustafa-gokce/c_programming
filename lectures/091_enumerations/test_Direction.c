@@ -14,10 +14,24 @@ static void testDirectionNames(void)
     CHECK_TEXT(getDirectionName(7), "unknown");
 }
 
+/*
+ * Each direction has its opposite on the other side.
+ * A number that is no direction has none.
+ */
+static void testOppositeDirection(void)
+{
+    CHECK_INT(getOppositeDirection(DIRECTION_NORTH), DIRECTION_SOUTH);
+    CHECK_INT(getOppositeDirection(DIRECTION_EAST), DIRECTION_WEST);
+    CHECK_INT(getOppositeDirection(DIRECTION_SOUTH), DIRECTION_NORTH);
+    CHECK_INT(getOppositeDirection(DIRECTION_WEST), DIRECTION_EAST);
+    CHECK_INT(getOppositeDirection(7), DIRECTION_COUNT);
+}
+
 int main(void)
 {
     // run every test
     testDirectionNames();
+    testOppositeDirection();
 
     // tell the result
     return testResult();
