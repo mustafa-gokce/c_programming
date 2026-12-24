@@ -1,6 +1,6 @@
-# Enumerations
+# Enumerations and switch
 
-An `enum` names four directions, and an array has the text of each one.
+An `enum` names four directions, and `switch` gives the opposite of each one.
 
 ## Build
 
