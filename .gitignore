@@ -30,3 +30,6 @@ timeout-*
 
 # Patches
 *.patch
+
+# Programs that make builds beside their sources
+examples/24_clock/main
