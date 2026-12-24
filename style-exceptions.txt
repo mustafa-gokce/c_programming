@@ -12,4 +12,6 @@ examples/25_replace/ C-902 the lecture shows what a macro with a parameter is
 examples/26_week/too_far.c C-611 the 7 that becomes 10 stands in the loop
 examples/66_flags/test_Flags.c C-613 the test shows what && and || make of two numbers
 examples/69_macros/ C-902 the lecture shows the mistakes of macros with a parameter
+examples/70_log/ C-902 LOG needs a macro, it takes the file and line of its caller
+examples/70_log/ C-208 the lecture shows #ifdef, which learners read in other code
 case-studies/loans/tests/test_NoMemory.c C-404 the realloc that fails passes the real answer on
