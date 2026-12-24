@@ -57,10 +57,18 @@ add_library(${PROJECT_NAME}_lib
     include/Loan.h src/Loan.c
     include/List.h src/List.c
     include/Command.h src/Command.c
+    ../../lectures/048_common/Line.h ../../lectures/048_common/Line.c
     ../../lectures/048_common/Number.h ../../lectures/048_common/Number.c
     ../../lectures/048_common/Words.h ../../lectures/048_common/Words.c
 )
 target_include_directories(${PROJECT_NAME}_lib PRIVATE ../../lectures/048_common)
+
+# program
+add_executable(${PROJECT_NAME} main.c)
+target_include_directories(${PROJECT_NAME} PRIVATE ../../lectures/048_common)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    ${PROJECT_NAME}_lib
+)
 
 # function to add one test
 function(add_unit_test name)
