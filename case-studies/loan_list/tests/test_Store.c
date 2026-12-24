@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 #include "testing.h"
 
 #include "../include/Store.h"
@@ -65,6 +67,42 @@ static void testLoadText(void)
     freeLoans(&list);
 }
 
+/*
+ * A binary file starts with the signature and the count.
+ */
+static void testSaveBytes(void)
+{
+    // export two loans
+    struct Loan loans[] = {{"ben", "tent", 20}, {"eva", "saw", 30}};
+    const struct LoanList list = {loans, 2, 2};
+    CHECK_TRUE(saveBytes(&list, "two.bin"));
+
+    // file must open
+    FILE *file = fopen("two.bin", "rb");
+    if (file == NULL) {
+        CHECK_TRUE(file != NULL);
+        return;
+    }
+
+    // read the signature and the count
+    char signature[] = "----";
+    int count = 0;
+    CHECK_INT((int) fread(signature, 1, 4, file), 4);
+    CHECK_INT((int) fread(&count, sizeof(count), 1, file), 1);
+    CHECK_TEXT(signature, "LOA1");
+    CHECK_INT(count, 2);
+    fclose(file);
+}
+
+/*
+ * An empty list can be exported too.
+ */
+static void testSaveEmpty(void)
+{
+    const struct LoanList empty = {0};
+    CHECK_TRUE(saveBytes(&empty, "empty.bin"));
+}
+
 int main(void)
 {
     // run every test
@@ -72,6 +110,8 @@ int main(void)
     testWrongFormat();
     testWrongValue();
     testLoadText();
+    testSaveBytes();
+    testSaveEmpty();
 
     // tell the result
     return testResult();
