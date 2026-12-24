@@ -52,6 +52,30 @@ static bool readSave(const char *path, int *room, int *key)
     return true;
 }
 
+/*
+ * Check whether the player can reach a game with these numbers.
+ */
+static bool isPossible(const int room, const int key)
+{
+    // room must be in the table
+    if (room < 0 || room >= ROOM_COUNT) {
+        return false;
+    }
+
+    // key must be 0 or 1
+    if (key < 0 || key > 1) {
+        return false;
+    }
+
+    // player must have the key for the lamp room
+    if (room == ROOM_LAMP && key == 0) {
+        return false;
+    }
+
+    // the numbers follow the rules of the game
+    return true;
+}
+
 bool saveGame(const struct Game *game, const char *path)
 {
     // file must open, "w" replaces an old save
@@ -82,7 +106,12 @@ bool loadGame(struct Game *game, const char *path)
         return false;
     }
 
-    // change the game, the format is right
+    // numbers must make a possible game
+    if (!isPossible(room, key)) {
+        return false;
+    }
+
+    // change the game, the values are right
     game->place = &Rooms[room];
     game->keyTaken = key != 0;
 
