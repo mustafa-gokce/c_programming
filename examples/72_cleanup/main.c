@@ -29,7 +29,9 @@ int main(int argc, char *argv[])
 
 static bool printFirstLine(const char *fileName)
 {
+    // set before the first goto: no jump skips them
     bool isPrinted = false;
+    char *line = NULL;
 
     // first: open the file
     FILE *file = fopen(fileName, "r");
@@ -38,7 +40,7 @@ static bool printFirstLine(const char *fileName)
     }
 
     // second: ask for memory
-    char *line = malloc(LINE_SIZE);
+    line = malloc(LINE_SIZE);
     if (line == NULL) {
         goto closeFile;
     }
