@@ -2,6 +2,8 @@
 
 A program that keeps a list of borrowed things: who has what, and since which day.
 `damaged.txt` has a day that no year has: `load damaged.txt` must refuse the file.
+`nozero.bin` has a name without its null terminator: `import nozero.bin` must refuse the
+file.
 
 ## Build
 
@@ -31,6 +33,8 @@ A short session, the words behind `>` are typed:
 > export loans.bin
 > load damaged.txt
 Line 2 is wrong.
+> import nozero.bin
+Cannot read the file.
 > import loans.bin
 > quit
 ```
