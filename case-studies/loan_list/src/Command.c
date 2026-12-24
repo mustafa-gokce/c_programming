@@ -10,10 +10,12 @@
 #define ADD_COUNT 4                // the words add, name, thing and day
 #define BACK_COUNT 2               // the word back and a number
 #define SAVE_COUNT 2               // the word save and a file name
+#define LOAD_COUNT 2               // the word load and a file name
 #define WORD_LIMIT (ADD_COUNT + 1) // one more, to notice a line that is too long
 
-#define UNKNOWN_MESSAGE "Unknown command.\n" // answer to a line without a command
-#define BACK_MESSAGE "Use: back NUMBER\n"    // answer to a wrong line with back
+#define UNKNOWN_MESSAGE "Unknown command.\n"  // answer to a line without a command
+#define BACK_MESSAGE "Use: back NUMBER\n"     // answer to a wrong line with back
+#define MEMORY_MESSAGE "Not enough memory.\n" // answer when no loan can be added
 
 /*
  * Add the loan that the words describe.
@@ -42,7 +44,7 @@ static void runAdd(struct LoanList *list, char *words[], const int count)
 
     // list must have memory for the loan
     if (!addLoan(list, &loan)) {
-        fprintf(stderr, "Not enough memory.\n");
+        fprintf(stderr, MEMORY_MESSAGE);
     }
 }
 
@@ -109,6 +111,38 @@ static void runSave(const struct LoanList *list, char *words[], const int count)
     }
 }
 
+/*
+ * Load the loans from the file that the words name.
+ */
+static void runLoad(struct LoanList *list, char *words[], const int count)
+{
+    // line must have the name of a file
+    if (count != LOAD_COUNT) {
+        fprintf(stderr, "Use: load FILE\n");
+        return;
+    }
+
+    // load the file, each result but LOAD_DONE has its own message
+    int wrongLine = 0;
+    switch (loadText(list, words[1], &wrongLine)) {
+    case LOAD_DONE: {
+        break;
+    }
+    case LOAD_NO_FILE: {
+        fprintf(stderr, "Cannot read the file.\n");
+        break;
+    }
+    case LOAD_NO_MEMORY: {
+        fprintf(stderr, MEMORY_MESSAGE);
+        break;
+    }
+    case LOAD_WRONG_LINE: {
+        fprintf(stderr, "Line %d is wrong.\n", wrongLine);
+        break;
+    }
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // line must have a word, splitWords cuts it into words
@@ -134,6 +168,12 @@ void runCommand(struct LoanList *list, char *line)
     // check the word save
     if (strcmp(words[0], "save") == 0) {
         runSave(list, words, count);
+        return;
+    }
+
+    // check the word load
+    if (strcmp(words[0], "load") == 0) {
+        runLoad(list, words, count);
         return;
     }
 
