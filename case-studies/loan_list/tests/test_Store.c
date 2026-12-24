@@ -36,12 +36,42 @@ static void testWrongValue(void)
     CHECK_TRUE(!readLoan("ben;tent;400", &loan));
 }
 
+/*
+ * Only a file that is good from start to end replaces the list.
+ */
+static void testLoadText(void)
+{
+    // saveText does not check the values, so line 2 gets day 400
+    struct Loan loans[] = {{"ben", "tent", 20}, {"eva", "saw", 400}};
+    const struct LoanList damaged = {loans, 2, 2};
+    CHECK_TRUE(saveText(&damaged, "wrong.txt"));
+
+    // load a file with a wrong line 2, and a folder
+    struct LoanList list = {0};
+    const struct Loan old = {"anna", "drill", 12};
+    int wrongLine = 0;
+    CHECK_TRUE(addLoan(&list, &old));
+    CHECK_INT(loadText(&list, "wrong.txt", &wrongLine), LOAD_WRONG_LINE);
+    CHECK_INT(wrongLine, 2);
+    CHECK_INT(loadText(&list, ".", &wrongLine), LOAD_NO_FILE);
+    CHECK_TEXT(list.loans[0].name, "anna");
+
+    // load a file with the first loan only
+    const struct LoanList good = {loans, 1, 1};
+    CHECK_TRUE(saveText(&good, "good.txt"));
+    CHECK_INT(loadText(&list, "good.txt", &wrongLine), LOAD_DONE);
+    CHECK_INT(list.count, 1);
+    CHECK_TEXT(list.loans[0].name, "ben");
+    freeLoans(&list);
+}
+
 int main(void)
 {
     // run every test
     testValidLine();
     testWrongFormat();
     testWrongValue();
+    testLoadText();
 
     // tell the result
     return testResult();
