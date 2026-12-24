@@ -38,19 +38,44 @@ static const char *takeKey(struct Game *game)
     return "You take the key.";
 }
 
-bool walk(struct Game *game, const enum DirectionType way)
+/*
+ * Walk in this direction and get the answer.
+ */
+static const char *answerWalk(struct Game *game, const enum DirectionType way)
+{
+    // each result has its own answer
+    switch (walk(game, way)) {
+    case WALK_WALL: {
+        return "There is no way.";
+    }
+    case WALK_LOCKED: {
+        return "The door is locked.";
+    }
+    case WALK_DONE: {
+        break;
+    }
+    }
+    return look(game);
+}
+
+enum WalkType walk(struct Game *game, const enum DirectionType way)
 {
     // the room behind this exit
     const struct Room *next = game->place->exits[way];
 
     // no way: the player stays
     if (next == NULL) {
-        return false;
+        return WALK_WALL;
+    }
+
+    // the lamp room needs the key
+    if (next == &rooms[ROOM_LAMP] && !game->hasKey) {
+        return WALK_LOCKED;
     }
 
     // move the player
     game->place = next;
-    return true;
+    return WALK_DONE;
 }
 
 const char *play(struct Game *game, const char *line)
@@ -66,10 +91,7 @@ const char *play(struct Game *game, const char *line)
     // is the line a direction?
     for (int way = 0; way < DIRECTION_COUNT; ++way) {
         if (strcmp(line, words[way]) == 0) {
-            if (!walk(game, way)) {
-                return "There is no way.";
-            }
-            return look(game);
+            return answerWalk(game, way);
         }
     }
 
