@@ -11,3 +11,12 @@ add_executable(main
     main.c
     Flags.h
 )
+
+# tests
+enable_testing()
+add_executable(test_Flags
+    test_Flags.c
+    Flags.h
+)
+target_include_directories(test_Flags PRIVATE ../048_common)
+add_test(NAME test_Flags COMMAND test_Flags)
