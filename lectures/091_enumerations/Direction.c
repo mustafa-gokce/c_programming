@@ -18,3 +18,35 @@ const char *getDirectionName(const enum DirectionType direction)
     // expose the name
     return names[direction];
 }
+
+enum DirectionType getOppositeDirection(const enum DirectionType direction)
+{
+    // start with the result for a number that is no direction
+    enum DirectionType opposite = DIRECTION_COUNT;
+
+    // choose the opposite, with one case for each value and no default
+    switch (direction) {
+    case DIRECTION_NORTH: {
+        opposite = DIRECTION_SOUTH;
+        break;
+    }
+    case DIRECTION_EAST: {
+        opposite = DIRECTION_WEST;
+        break;
+    }
+    case DIRECTION_SOUTH: {
+        opposite = DIRECTION_NORTH;
+        break;
+    }
+    case DIRECTION_WEST: {
+        opposite = DIRECTION_EAST;
+        break;
+    }
+    case DIRECTION_COUNT: {
+        break;
+    }
+    }
+
+    // expose the opposite direction
+    return opposite;
+}
