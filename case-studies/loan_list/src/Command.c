@@ -12,12 +12,14 @@
 #define SAVE_COUNT 2               // the word save and a file name
 #define LOAD_COUNT 2               // the word load and a file name
 #define EXPORT_COUNT 2             // the word export and a file name
+#define IMPORT_COUNT 2             // the word import and a file name
 #define WORD_LIMIT (ADD_COUNT + 1) // one more, to notice a line that is too long
 
 #define UNKNOWN_MESSAGE "Unknown command.\n"     // answer to a line without a command
 #define BACK_MESSAGE "Use: back NUMBER\n"        // answer to a wrong line with back
 #define MEMORY_MESSAGE "Not enough memory.\n"    // answer when no loan can be added
 #define WRITE_MESSAGE "Cannot write the file.\n" // answer when saving fails
+#define READ_MESSAGE "Cannot read the file.\n"   // answer when loading fails
 
 /*
  * Add the loan that the words describe.
@@ -131,7 +133,7 @@ static void runLoad(struct LoanList *list, char *words[], const int count)
         break;
     }
     case LOAD_NO_FILE: {
-        fprintf(stderr, "Cannot read the file.\n");
+        fprintf(stderr, READ_MESSAGE);
         break;
     }
     case LOAD_NO_MEMORY: {
@@ -159,6 +161,23 @@ static void runExport(const struct LoanList *list, char *words[], const int coun
     // file must take the loans, with the same message as for save
     if (!saveBytes(list, words[1])) {
         fprintf(stderr, WRITE_MESSAGE);
+    }
+}
+
+/*
+ * Import the loans from the binary file that the words name.
+ */
+static void runImport(struct LoanList *list, char *words[], const int count)
+{
+    // line must have the name of a file
+    if (count != IMPORT_COUNT) {
+        fprintf(stderr, "Use: import FILE\n");
+        return;
+    }
+
+    // file must hold valid loans, one message stands for each failure
+    if (!loadBytes(list, words[1])) {
+        fprintf(stderr, READ_MESSAGE);
     }
 }
 
@@ -199,6 +218,12 @@ void runCommand(struct LoanList *list, char *line)
     // check the word export
     if (strcmp(words[0], "export") == 0) {
         runExport(list, words, count);
+        return;
+    }
+
+    // check the word import
+    if (strcmp(words[0], "import") == 0) {
+        runImport(list, words, count);
         return;
     }
 
