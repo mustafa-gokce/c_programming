@@ -1,23 +1,11 @@
 #include <stdio.h>
 
+#include "include/Job.h"
 #include "include/Pool.h"
 
 #define BLOCK_COUNT 4 // blocks in the pool
-#define OWNER_SIZE 8  // room for 7 characters and '\0'
 
 #define EMPTY_MESSAGE "The pool is empty.\n" // answer when no block is free
-
-/*
- * One job for the printer.
- * Only the number is used, the other members give the job the size of a real one.
- */
-struct Job
-{
-    int number;             // tells the jobs apart
-    int pageCount;          // pages to print
-    double price;           // in euros
-    char owner[OWNER_SIZE]; // who sent it
-};
 
 int main(void)
 {
