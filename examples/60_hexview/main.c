@@ -12,7 +12,7 @@
 
 /*
  * Print one row: the bytes in hex, then as characters.
-*/
+ */
 static void printRow(const unsigned char bytes[], int count);
 
 int main(int argc, char *argv[])
