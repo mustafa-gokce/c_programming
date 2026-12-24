@@ -1,6 +1,7 @@
 #include "../include/Store.h"
 
 #include <stdio.h>
+#include <string.h>
 
 #include "Line.h"
 
@@ -140,4 +141,63 @@ int loadText(struct LoanList *list, const char *path)
     freeLoans(list);
     *list = loaded;
     return LOAD_DONE;
+}
+
+/*
+ * Add the loans of a binary file to the list.
+ * The first failure ends the reading.
+ */
+static bool readLoans(FILE *file, struct LoanList *list)
+{
+    // the signature comes first
+    char signature[SIGNATURE_SIZE] = "";
+    if (fread(signature, SIGNATURE_SIZE, 1, file) != 1) {
+        return false;
+    }
+    if (memcmp(signature, SIGNATURE, SIGNATURE_SIZE) != 0) {
+        return false;
+    }
+
+    // then the number of loans
+    int count = 0;
+    if (fread(&count, sizeof(count), 1, file) != 1 || count < 0) {
+        return false;
+    }
+
+    // one by one: count may be wrong
+    for (int index = 0; index < count; ++index) {
+        struct Loan loan = {0};
+        if (fread(&loan, sizeof(loan), 1, file) != 1) {
+            return false;
+        }
+        if (!addLoan(list, &loan)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool loadBytes(struct LoanList *list, const char *path)
+{
+    // "rb" reads the bytes unchanged
+    FILE *file = fopen(path, "rb");
+    if (file == NULL) {
+        return false;
+    }
+
+    // a second list, as in loadText
+    struct LoanList loaded = {0};
+    const bool isRead = readLoans(file, &loaded);
+    fclose(file);
+
+    // free the half-filled list
+    if (!isRead) {
+        freeLoans(&loaded);
+        return false;
+    }
+
+    // the new list replaces the old one
+    freeLoans(list);
+    *list = loaded;
+    return true;
 }
