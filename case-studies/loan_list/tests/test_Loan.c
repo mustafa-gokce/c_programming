@@ -32,11 +32,27 @@ static void testRefused(void)
     CHECK_TEXT(loan.name, "");
 }
 
+/*
+ * No old byte stays behind the end of a name or a thing.
+ */
+static void testClearedBytes(void)
+{
+    // make a loan with long texts
+    struct Loan loan = {0};
+    CHECK_TRUE(makeLoan("alexander", "screwdriver", 12, &loan));
+
+    // make a loan with short texts, no old byte must stay
+    CHECK_TRUE(makeLoan("bo", "saw", 20, &loan));
+    CHECK_INT(loan.name[5], '\0');
+    CHECK_INT(loan.thing[5], '\0');
+}
+
 int main(void)
 {
     // run every test
     testValidLoan();
     testRefused();
+    testClearedBytes();
 
     // tell the result
     return testResult();
