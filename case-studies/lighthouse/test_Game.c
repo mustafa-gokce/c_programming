@@ -7,7 +7,7 @@
 static void testOpenWay(void)
 {
     struct Game game = {&rooms[ROOM_BEACH], false};
-    CHECK_INT(true, walk(&game, DIRECTION_NORTH));
+    CHECK_INT(WALK_DONE, walk(&game, DIRECTION_NORTH));
     CHECK_TRUE(game.place == &rooms[ROOM_HALL]);
 }
 
@@ -17,7 +17,7 @@ static void testOpenWay(void)
 static void testNoWay(void)
 {
     struct Game game = {&rooms[ROOM_BEACH], false};
-    CHECK_INT(false, walk(&game, DIRECTION_WEST));
+    CHECK_INT(WALK_WALL, walk(&game, DIRECTION_WEST));
     CHECK_TRUE(game.place == &rooms[ROOM_BEACH]);
 }
 
@@ -86,6 +86,25 @@ static void testLookAtKey(void)
     CHECK_TEXT("You are in the kitchen. There is a key.", play(&game, "look"));
 }
 
+/*
+ * Without the key the door of the lamp room stays locked.
+ */
+static void testLockedDoor(void)
+{
+    struct Game game = {&rooms[ROOM_HALL], false};
+    CHECK_TEXT("The door is locked.", play(&game, "north"));
+    CHECK_TRUE(game.place == &rooms[ROOM_HALL]);
+}
+
+/*
+ * With the key the player walks into the lamp room.
+ */
+static void testKeyOpensDoor(void)
+{
+    struct Game game = {&rooms[ROOM_HALL], true};
+    CHECK_INT(WALK_DONE, walk(&game, DIRECTION_NORTH));
+}
+
 int main(void)
 {
     // run the tests
@@ -98,6 +117,8 @@ int main(void)
     testTakeKeyOnce();
     testNoKeyOnBeach();
     testLookAtKey();
+    testLockedDoor();
+    testKeyOpensDoor();
 
     // the counts and the exit code
     return testResult();
