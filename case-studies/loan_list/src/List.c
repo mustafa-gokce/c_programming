@@ -37,6 +37,23 @@ bool addLoan(struct LoanList *list, const struct Loan *loan)
     return true;
 }
 
+bool removeLoan(struct LoanList *list, const int index)
+{
+    // index must belong to a loan in use
+    if (index < 0 || index >= list->count) {
+        return false;
+    }
+
+    // move each later loan one index forward
+    for (int place = index; place < list->count - 1; ++place) {
+        list->loans[place] = list->loans[place + 1];
+    }
+    --list->count;
+
+    // the loan is gone
+    return true;
+}
+
 void freeLoans(struct LoanList *list)
 {
     free(list->loans);
