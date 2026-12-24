@@ -22,5 +22,5 @@ ctest --output-on-failure
 The tests end with this line:
 
 ```text
-100% tests passed out of 3
+100% tests passed out of 4
 ```
