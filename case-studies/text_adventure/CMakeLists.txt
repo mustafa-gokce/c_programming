@@ -83,6 +83,7 @@ endfunction()
 # tests
 enable_testing()
 add_unit_test(test_Game)
+add_unit_test(test_Save)
 
 # show what was configured
 message(STATUS ">>> PROJECT_NAME : ${PROJECT_NAME}")
