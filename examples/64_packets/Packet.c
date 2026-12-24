@@ -1,6 +1,6 @@
 #include "Packet.h"
 
-#include <stddef.h>
+#include <stdlib.h>
 
 int getTotalSize(const struct Packet *first)
 {
@@ -12,4 +12,34 @@ int getTotalSize(const struct Packet *first)
         packet = packet->next;
     }
     return total;
+}
+
+bool addFront(struct Packet **first, const int size)
+{
+    // a new node on the heap
+    struct Packet *packet = malloc(sizeof(*packet));
+    if (packet == NULL) {
+        return false;
+    }
+
+    // put it before the old first node
+    packet->size = size;
+    packet->next = *first;
+    *first = packet;
+    return true;
+}
+
+void freePackets(struct Packet **first)
+{
+    // free one node after the other
+    struct Packet *packet = *first;
+    while (packet != NULL) {
+        // read next while the node exists
+        struct Packet *next = packet->next;
+        free(packet);
+        packet = next;
+    }
+
+    // the pointer of the caller
+    *first = NULL;
 }
