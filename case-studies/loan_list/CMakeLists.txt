@@ -55,16 +55,23 @@ endif()
 add_library(${PROJECT_NAME}_lib
     include/Settings.h
     include/Loan.h src/Loan.c
+    include/List.h src/List.c
 )
 
-# test
+# function to add one test
+function(add_unit_test name)
+    add_executable(${PROJECT_NAME}_${name} tests/${name}.c)
+    target_include_directories(${PROJECT_NAME}_${name} PRIVATE ../../lectures/048_common)
+    target_link_libraries(${PROJECT_NAME}_${name} PRIVATE
+        ${PROJECT_NAME}_lib
+    )
+    add_test(NAME ${PROJECT_NAME}_${name} COMMAND ${PROJECT_NAME}_${name})
+endfunction()
+
+# tests
 enable_testing()
-add_executable(${PROJECT_NAME}_test_Loan tests/test_Loan.c)
-target_include_directories(${PROJECT_NAME}_test_Loan PRIVATE ../../lectures/048_common)
-target_link_libraries(${PROJECT_NAME}_test_Loan PRIVATE
-    ${PROJECT_NAME}_lib
-)
-add_test(NAME ${PROJECT_NAME}_test_Loan COMMAND ${PROJECT_NAME}_test_Loan)
+add_unit_test(test_Loan)
+add_unit_test(test_List)
 
 # show what was configured
 message(STATUS ">>> PROJECT_NAME : ${PROJECT_NAME}")
