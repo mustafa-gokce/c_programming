@@ -55,8 +55,20 @@ endif()
 add_library(${PROJECT_NAME}_lib include/Pool.h src/Pool.c)
 
 # program
-add_executable(${PROJECT_NAME} main.c)
+add_executable(${PROJECT_NAME}
+    include/Job.h
+    main.c
+)
 target_link_libraries(${PROJECT_NAME} PRIVATE
+    ${PROJECT_NAME}_lib
+)
+
+# program that compares the pool with malloc
+add_executable(${PROJECT_NAME}_jobs
+    include/Job.h
+    jobs.c
+)
+target_link_libraries(${PROJECT_NAME}_jobs PRIVATE
     ${PROJECT_NAME}_lib
 )
 
