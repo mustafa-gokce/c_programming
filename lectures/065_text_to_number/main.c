@@ -9,6 +9,7 @@ int main(void)
 {
     // ask until the answer is a number
     char line[LINE_SIZE] = "";
+    int number = 0;
     bool valid = false;
     while (!valid) {
         // input must have another line
@@ -20,13 +21,13 @@ int main(void)
         }
 
         // check the whole line first, then the number
-        valid = result == LINE_READ && isNumber(line);
+        valid = result == LINE_READ && readNumber(line, &number);
         if (!valid) {
             fprintf(stderr, "That is not a number.\n");
         }
     }
 
-    // show the floor, the line holds a number
-    printf("Going to floor %s.\n", line);
+    // show the floor, the line was a number
+    printf("Going to floor %d.\n", number);
     return 0;
 }
