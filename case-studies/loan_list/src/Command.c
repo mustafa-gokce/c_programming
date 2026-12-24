@@ -9,7 +9,7 @@
 
 #define ADD_COUNT 4                // the words add, name, thing and day
 #define WORD_LIMIT (ADD_COUNT + 1) // one more, to notice a line that is too long
-#define COMMAND_COUNT 8            // the elements of the table of commands
+#define COMMAND_COUNT 9            // the elements of the table of commands
 
 #define BACK_USAGE "back NUMBER"              // words to type for the command back
 #define UNKNOWN_MESSAGE "Unknown command.\n"  // answer to a line without a command
@@ -169,6 +169,11 @@ static void runImport(struct LoanList *list, char *words[])
     }
 }
 
+/*
+ * Print the usage of each command.
+ */
+static void runHelp(struct LoanList *list, char *words[]);
+
 // one element for each command
 static const struct Command Commands[COMMAND_COUNT] = {
     {"add", ADD_COUNT, runAdd, "add NAME THING DAY"},
@@ -179,7 +184,23 @@ static const struct Command Commands[COMMAND_COUNT] = {
     {"load", 2, runLoad, "load FILE"},
     {"export", 2, runExport, "export FILE"},
     {"import", 2, runImport, "import FILE"},
+    {"help", 1, runHelp, "help"},
 };
+
+static void runHelp(struct LoanList *list, char *words[])
+{
+    // every command has the same parameters, the list and the words are not needed
+    (void) list;
+    (void) words;
+
+    // print one row for each element of the table
+    for (int index = 0; index < COMMAND_COUNT; ++index) {
+        printf("%s\n", Commands[index].usage);
+    }
+
+    // print quit too, main handles it, so it is not in the table
+    printf("quit\n");
+}
 
 /*
  * Get the command with this name.
