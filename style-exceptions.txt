@@ -24,4 +24,5 @@ lectures/063_strcmp/test_Answer.c T-111 CHECK_TRUE is written in L077
 lectures/100_stack_and_heap/ C-607 a const static variable moves to read-only memory, and the lecture shows these addresses
 lectures/127_void_pointers/test_Exchange.c C-607 swapBytes writes over whole structs, which GCC does not see
 lectures/128_qsort/Compare.h C-607 qsort writes over whole structs, which GCC does not see
+lectures/135_bit_flags/test_Flags.c C-613 the test shows what && and || make of two numbers
 case-studies/loan_list/src/Command.c C-905 this source is the terminal of the program
