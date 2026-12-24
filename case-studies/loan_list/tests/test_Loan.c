@@ -15,7 +15,7 @@ static void testValidLoan(void)
 }
 
 /*
- * A wrong name or day is refused, and the loan stays as it was.
+ * A wrong name, thing or day is refused, and the loan stays as it was.
  */
 static void testRefused(void)
 {
@@ -26,7 +26,7 @@ static void testRefused(void)
     struct Loan loan = {0};
     CHECK_TRUE(!makeLoan("", "drill", 12, &loan));
     CHECK_TRUE(!makeLoan(tooLong, "drill", 12, &loan));
-    CHECK_TRUE(!makeLoan("an;na", "drill", 12, &loan));
+    CHECK_TRUE(!makeLoan("anna", "dr;ill", 12, &loan));
     CHECK_TRUE(!makeLoan("anna", "drill", 0, &loan));
     CHECK_TRUE(!makeLoan("anna", "drill", 367, &loan));
     CHECK_TEXT(loan.name, "");
