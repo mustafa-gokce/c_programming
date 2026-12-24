@@ -3,7 +3,7 @@
 #include "Answer.h"
 #include "Line.h"
 
-// room for 8 characters, Enter and '\0'
+// room for 9 characters and '\0'
 #define ANSWER_SIZE 10
 
 int main(void)
