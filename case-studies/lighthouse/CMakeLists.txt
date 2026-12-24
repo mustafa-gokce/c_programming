@@ -8,3 +8,9 @@ add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
 # program
 add_executable(lighthouse main.c World.c)
+
+# tests
+enable_testing()
+add_executable(test_Game test_Game.c Game.c World.c)
+target_include_directories(test_Game PRIVATE ../../examples/common)
+add_test(NAME test_Game COMMAND test_Game)
