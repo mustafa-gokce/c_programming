@@ -3,6 +3,7 @@
 
 /*
  * The texts of a loan.
+ * The format in Store.c has the same limit.
  */
 #define TEXT_SIZE 24 // room for 23 characters and '\0'
 
