@@ -21,6 +21,12 @@ int getTotalSize(const struct Packet *first);
 bool addFront(struct Packet **first, int size);
 
 /*
+ * Remove the first packet of this size and free it.
+ * Without such a packet the result is false.
+ */
+bool removePacket(struct Packet **first, int size);
+
+/*
  * Free the packets that addFront made.
  * The list is empty after that.
  */

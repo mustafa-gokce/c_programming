@@ -29,6 +29,27 @@ bool addFront(struct Packet **first, const int size)
     return true;
 }
 
+bool removePacket(struct Packet **first, const int size)
+{
+    // find the packet and the pointer to it
+    struct Packet **link = first;
+    struct Packet *packet = *first;
+    while (packet != NULL && packet->size != size) {
+        link = &packet->next;
+        packet = packet->next;
+    }
+
+    // no packet of this size
+    if (packet == NULL) {
+        return false;
+    }
+
+    // change this one pointer, then free
+    *link = packet->next;
+    free(packet);
+    return true;
+}
+
 void freePackets(struct Packet **first)
 {
     // free one node after the other
