@@ -180,6 +180,12 @@ void runCommand(struct LoanList *list, char *line)
         return;
     }
 
+    // sort changes the order of the list
+    if (count == 1 && strcmp(words[0], "sort") == 0) {
+        sortLoans(list);
+        return;
+    }
+
     // back removes a loan
     if (count > 0 && strcmp(words[0], "back") == 0) {
         runBack(list, words, count);
