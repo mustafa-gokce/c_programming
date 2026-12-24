@@ -14,7 +14,7 @@ int main(void)
     while (!valid) {
         // input must have another line
         printf("Floor: ");
-        const int result = readLine(line, LINE_SIZE, stdin);
+        const enum LineType result = readLine(line, LINE_SIZE, stdin);
         if (result == LINE_END) {
             fprintf(stderr, "No floor.\n");
             return 1;
