@@ -9,17 +9,17 @@ struct Job
     double price; // in euros
 };
 
-struct Block
+union Block
 {
-    struct Block *next; // the next free block
-    struct Job job;     // what the block is for
+    union Block *next; // while free: the next one
+    struct Job job;    // while taken: the job
 };
 
 // all blocks of the pool, no malloc
-static struct Block blocks[BLOCK_COUNT] = {0};
+static union Block blocks[BLOCK_COUNT] = {0};
 
 // the start of the list of free blocks
-static struct Block *firstFree = NULL;
+static union Block *firstFree = NULL;
 
 /*
  * Put all blocks into the free list.
@@ -29,31 +29,31 @@ static void startPool(void);
 /*
  * Take the first free block, the answer is NULL when the pool is empty.
  */
-static struct Block *takeBlock(void);
+static union Block *takeBlock(void);
 
 /*
  * Give a block back, it becomes the first free one.
  */
-static void giveBlock(struct Block *block);
+static void giveBlock(union Block *block);
 
 int main(void)
 {
     startPool();
 
     // two jobs need two blocks
-    struct Block *first = takeBlock();
-    struct Block *second = takeBlock();
+    union Block *first = takeBlock();
+    union Block *second = takeBlock();
     printf("first is block %d\n", (int) (first - blocks));
     printf("second is block %d\n", (int) (second - blocks));
 
     // the block that came back is taken again
     giveBlock(first);
-    struct Block *third = takeBlock();
+    union Block *third = takeBlock();
     printf("third is block %d\n", (int) (third - blocks));
 
-    // the pointer makes each block larger
+    // the larger member sets the size
     printf("a job has %zu bytes\n", sizeof(struct Job));
-    printf("a block has %zu bytes\n", sizeof(struct Block));
+    printf("a block has %zu bytes\n", sizeof(union Block));
     return 0;
 }
 
@@ -65,16 +65,16 @@ static void startPool(void)
     }
 }
 
-static struct Block *takeBlock(void)
+static union Block *takeBlock(void)
 {
-    struct Block *block = firstFree;
+    union Block *block = firstFree;
     if (block != NULL) {
         firstFree = block->next;
     }
     return block;
 }
 
-static void giveBlock(struct Block *block)
+static void giveBlock(union Block *block)
 {
     block->next = firstFree;
     firstFree = block;
