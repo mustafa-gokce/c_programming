@@ -56,7 +56,11 @@ add_library(${PROJECT_NAME}_lib
     include/Settings.h
     include/Loan.h src/Loan.c
     include/List.h src/List.c
+    include/Command.h src/Command.c
+    ../../lectures/048_common/Number.h ../../lectures/048_common/Number.c
+    ../../lectures/048_common/Words.h ../../lectures/048_common/Words.c
 )
+target_include_directories(${PROJECT_NAME}_lib PRIVATE ../../lectures/048_common)
 
 # function to add one test
 function(add_unit_test name)
@@ -72,6 +76,7 @@ endfunction()
 enable_testing()
 add_unit_test(test_Loan)
 add_unit_test(test_List)
+add_unit_test(test_Command)
 
 # test that compiles List.c itself, so it is not linked to the library
 add_executable(${PROJECT_NAME}_test_NoMemory tests/test_NoMemory.c)
