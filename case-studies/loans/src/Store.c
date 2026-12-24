@@ -10,6 +10,10 @@
 // room for 63 characters and '\0'
 #define LINE_SIZE 64
 
+// the first four bytes of a binary file
+#define SIGNATURE "LOA1"
+#define SIGNATURE_SIZE 4
+
 bool saveText(const struct LoanList *list, const char *path)
 {
     // "w" replaces an old file
@@ -24,6 +28,34 @@ bool saveText(const struct LoanList *list, const char *path)
         const struct Loan *loan = &list->loans[index];
         const int length = fprintf(file, "%s;%s;%d\n", loan->name, loan->thing, loan->day);
         if (length < 0) {
+            isWritten = false;
+        }
+    }
+
+    // a full disk may show only now
+    if (fclose(file) != 0) {
+        isWritten = false;
+    }
+    return isWritten;
+}
+
+bool saveBytes(const struct LoanList *list, const char *path)
+{
+    // "wb" writes the bytes unchanged
+    FILE *file = fopen(path, "wb");
+    if (file == NULL) {
+        return false;
+    }
+
+    // the signature, then the count
+    const size_t markCount = fwrite(SIGNATURE, SIGNATURE_SIZE, 1, file);
+    const size_t totalCount = fwrite(&list->count, sizeof(list->count), 1, file);
+    bool isWritten = markCount == 1 && totalCount == 1;
+
+    // an empty list may have no array
+    if (list->count > 0) {
+        const size_t count = (size_t) list->count;
+        if (fwrite(list->loans, sizeof(*list->loans), count, file) != count) {
             isWritten = false;
         }
     }

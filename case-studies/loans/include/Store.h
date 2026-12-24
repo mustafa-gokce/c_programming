@@ -17,6 +17,12 @@
 bool saveText(const struct LoanList *list, const char *path);
 
 /*
+ * Write the signature, the count and the loans as bytes.
+ * Return false when the file cannot be opened or written.
+ */
+bool saveBytes(const struct LoanList *list, const char *path);
+
+/*
  * Read the loan in one line of the form name;thing;day.
  * Return false when the line or one of its values is not valid.
  */
