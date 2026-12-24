@@ -1,7 +1,8 @@
 # Text adventure
 
 A small text adventure for the terminal: rooms are structs, and the ways are pointers.
-The lamp room is locked, and its key lies in another room.
+The lamp room is locked, and its key lies in another room. `save` writes the game into
+`game.sav`.
 
 ## Build
 
@@ -26,17 +27,9 @@ A short game, the words behind `Command:` are typed:
 You are on the beach.
 Command: north
 You are in the hall.
-Command: north
-The door is locked.
-Command: east
-You are in the kitchen. There is a key.
-Command: take key
-You take the key.
-Command: west
-You are in the hall.
-Command: north
-You are in the lamp room.
-You switch on the lamp. You win!
+Command: save
+Game saved.
+Command: quit
 ```
 
 The tests end with this line:
