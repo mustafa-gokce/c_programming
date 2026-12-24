@@ -18,6 +18,11 @@ static bool runCommand(struct Game *game, const char *line);
  */
 static void runSave(const struct Game *game);
 
+/*
+ * Load the game and tell the player whether it worked.
+ */
+static void runLoad(struct Game *game);
+
 int main(void)
 {
     // the player starts on the beach
@@ -65,6 +70,12 @@ static bool runCommand(struct Game *game, const char *line)
         return true;
     }
 
+    // check the word load
+    if (strcmp(line, "load") == 0) {
+        runLoad(game);
+        return true;
+    }
+
     // give any other line to the game
     printf("%s\n", play(game, line));
 
@@ -88,4 +99,16 @@ static void runSave(const struct Game *game)
 
     // notify the user
     printf("Game saved.\n");
+}
+
+static void runLoad(struct Game *game)
+{
+    // file must hold a game
+    if (!loadGame(game, SAVE_FILE)) {
+        fprintf(stderr, "Cannot load the game.\n");
+        return;
+    }
+
+    // notify the user
+    printf("Game loaded.\n");
 }
