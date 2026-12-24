@@ -49,7 +49,7 @@ bool loadGame(struct Game *game, const char *path)
         return false;
     }
 
-    // one more shows what is too much
+    // one more, to notice a third word
     char *words[SAVE_COUNT + 1] = {NULL};
     const int count = splitWords(line, words, SAVE_COUNT + 1);
     if (count != SAVE_COUNT) {
