@@ -31,5 +31,6 @@ lectures/140_ifdef/ C-208 the lecture shows #ifdef, which learners read in other
 lectures/140_ifdef/Log.h C-311 the lecture shows a header that changes with DEBUG
 case-studies/memory_pool/include/Job.h C-607 the memory of a job has no first value
 lectures/148_number_types/main.c C-806 the lecture compares short, long and unsigned with int
+lectures/153_errno/main.c C-904 the lecture shows exit in a function that is not main
 case-studies/loan_list/src/Command.c C-905 this source is the terminal of the program
 case-studies/memory_pool/src/Pool.c C-806 long double is a type of its own and the largest usual one
