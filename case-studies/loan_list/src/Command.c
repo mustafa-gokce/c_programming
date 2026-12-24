@@ -3,11 +3,13 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "../include/Store.h"
 #include "Number.h"
 #include "Words.h"
 
 #define ADD_COUNT 4                // the words add, name, thing and day
 #define BACK_COUNT 2               // the word back and a number
+#define SAVE_COUNT 2               // the word save and a file name
 #define WORD_LIMIT (ADD_COUNT + 1) // one more, to notice a line that is too long
 
 #define UNKNOWN_MESSAGE "Unknown command.\n" // answer to a line without a command
@@ -90,6 +92,23 @@ static void runBack(struct LoanList *list, char *words[], const int count)
     }
 }
 
+/*
+ * Save the loans into the file that the words name.
+ */
+static void runSave(const struct LoanList *list, char *words[], const int count)
+{
+    // line must have the name of a file
+    if (count != SAVE_COUNT) {
+        fprintf(stderr, "Use: save FILE\n");
+        return;
+    }
+
+    // file must take the loans, its folder may be missing or the disk full
+    if (!saveText(list, words[1])) {
+        fprintf(stderr, "Cannot write the file.\n");
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // line must have a word, splitWords cuts it into words
@@ -109,6 +128,12 @@ void runCommand(struct LoanList *list, char *line)
     // check the word back
     if (strcmp(words[0], "back") == 0) {
         runBack(list, words, count);
+        return;
+    }
+
+    // check the word save
+    if (strcmp(words[0], "save") == 0) {
+        runSave(list, words, count);
         return;
     }
 
