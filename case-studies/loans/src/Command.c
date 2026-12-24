@@ -9,6 +9,9 @@
 // the words add, name, thing and day
 #define ADD_COUNT 4
 
+// the word back and a number
+#define BACK_COUNT 2
+
 // one more, to notice a line that is too long
 #define WORD_LIMIT 5
 
@@ -59,6 +62,24 @@ static void printLoans(const struct LoanList *list)
     }
 }
 
+/*
+ * Remove the loan of a thing that is back.
+ */
+static void runBack(struct LoanList *list, char *words[], const int count)
+{
+    // the word back and a number, counted from 1
+    int number = 0;
+    if (count != BACK_COUNT || !readNumber(words[1], &number) || number < 1) {
+        fprintf(stderr, "Use: back NUMBER\n");
+        return;
+    }
+
+    // the array starts at index 0
+    if (!removeLoan(list, number - 1)) {
+        fprintf(stderr, "No loan has this number.\n");
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // split the line into words
@@ -68,6 +89,12 @@ void runCommand(struct LoanList *list, char *line)
     // list is a command of one word
     if (count == 1 && strcmp(words[0], "list") == 0) {
         printLoans(list);
+        return;
+    }
+
+    // back removes a loan
+    if (count > 0 && strcmp(words[0], "back") == 0) {
+        runBack(list, words, count);
         return;
     }
 
