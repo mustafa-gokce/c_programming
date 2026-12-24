@@ -24,7 +24,9 @@ ctest --output-on-failure
 A short game, the words behind `Command:` are typed:
 
 ```text
-You are on the beach.
+You are on the beach. There is a shell.
+Command: take shell
+You take the shell.
 Command: north
 You are in the hall.
 Command: save
