@@ -20,6 +20,12 @@ struct LoanList
 bool addLoan(struct LoanList *list, const struct Loan *loan);
 
 /*
+ * Remove the loan at an index, and move the later ones forward.
+ * An index without a loan changes nothing, and the result is false.
+ */
+bool removeLoan(struct LoanList *list, int index);
+
+/*
  * Free the array and empty the list.
  */
 void freeLoans(struct LoanList *list);
