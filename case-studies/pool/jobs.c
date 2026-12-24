@@ -94,6 +94,7 @@ static bool runSteps(struct Pool *pool, long long *sum)
 {
     // the same seed gives both runs the same random places
     struct Job *places[PLACE_COUNT] = {NULL};
+    bool isDone = true;
     srand(SEED);
     for (int step = 0; step < STEP_COUNT; ++step) {
         const int place = rand() % PLACE_COUNT;
@@ -102,7 +103,8 @@ static bool runSteps(struct Pool *pool, long long *sum)
         if (places[place] == NULL) {
             places[place] = takeJob(pool);
             if (places[place] == NULL) {
-                return false;
+                isDone = false;
+                break;
             }
             places[place]->number = step;
         } else {
@@ -112,11 +114,11 @@ static bool runSteps(struct Pool *pool, long long *sum)
         }
     }
 
-    // the jobs that are left go back too
+    // the jobs that are left go back too, also after an error
     for (int place = 0; place < PLACE_COUNT; ++place) {
         if (places[place] != NULL) {
             giveJob(pool, places[place]);
         }
     }
-    return true;
+    return isDone;
 }
