@@ -56,6 +56,29 @@ static enum LoadType readLines(FILE *file, struct LoanList *list, int *wrongLine
 }
 
 /*
+ * Check a loan that was read as bytes.
+ */
+static bool isGoodLoan(const struct Loan *loan)
+{
+    // name must have a '\0', without it a text has no end
+    if (memchr(loan->name, '\0', TEXT_SIZE) == NULL) {
+        return false;
+    }
+
+    // thing must have a '\0' too
+    if (memchr(loan->thing, '\0', TEXT_SIZE) == NULL) {
+        return false;
+    }
+
+    // make a second loan of the values, the same rules hold as for the user
+    struct Loan checked = {0};
+    const bool valid = makeLoan(loan->name, loan->thing, loan->day, &checked);
+
+    // expose whether the values are valid
+    return valid;
+}
+
+/*
  * Read the first bytes of a file, and get whether they are the signature.
  */
 static bool readSignature(FILE *file)
@@ -97,6 +120,11 @@ static bool readLoans(FILE *file, struct LoanList *list)
         // loan must be complete
         struct Loan loan = {0};
         if (fread(&loan, sizeof(loan), 1, file) != 1) {
+            return false;
+        }
+
+        // texts and day must be valid
+        if (!isGoodLoan(&loan)) {
             return false;
         }
 
