@@ -2,7 +2,54 @@
 
 #include <stdio.h>
 
+#include "Line.h"
+
 #define VALUE_COUNT 3 // name, thing and day
+
+/*
+ * Add the loan of each line of the file to the list.
+ * The first failure ends the reading.
+ */
+static enum LoadType readLines(FILE *file, struct LoanList *list, int *wrongLine)
+{
+    // read the first line
+    char line[LINE_SIZE] = "";
+    enum LineType result = readLine(line, LINE_SIZE, file);
+
+    // iterate over lines, their numbers start at 1
+    int number = 1;
+    while (result != LINE_END) {
+        // line must fit into the array
+        if (result == LINE_TOO_LONG) {
+            *wrongLine = number;
+            return LOAD_WRONG_LINE;
+        }
+
+        // line must hold a valid loan
+        struct Loan loan = {0};
+        if (!readLoan(line, &loan)) {
+            *wrongLine = number;
+            return LOAD_WRONG_LINE;
+        }
+
+        // list must have memory for the loan
+        if (!addLoan(list, &loan)) {
+            return LOAD_NO_MEMORY;
+        }
+
+        // read the next line
+        ++number;
+        result = readLine(line, LINE_SIZE, file);
+    }
+
+    // file must be read up to its end, a failed read ends the loop too
+    if (ferror(file) != 0) {
+        return LOAD_NO_FILE;
+    }
+
+    // every line was read
+    return LOAD_DONE;
+}
 
 bool saveText(const struct LoanList *list, const char *path)
 {
@@ -47,4 +94,29 @@ bool readLoan(const char *line, struct Loan *loan)
 
     // makeLoan checks the values, with the same rules as for the user
     return makeLoan(name, thing, day, loan);
+}
+
+enum LoadType loadText(struct LoanList *list, const char *path, int *wrongLine)
+{
+    // file must open
+    FILE *file = fopen(path, "r");
+    if (file == NULL) {
+        return LOAD_NO_FILE;
+    }
+
+    // every line must be good, they go into a second list, so the old loans stay
+    struct LoanList loaded = {0};
+    const enum LoadType result = readLines(file, &loaded, wrongLine);
+    fclose(file);
+    if (result != LOAD_DONE) {
+        freeLoans(&loaded);
+        return result;
+    }
+
+    // replace the old list
+    freeLoans(list);
+    *list = loaded;
+
+    // the list has the loans of the file
+    return LOAD_DONE;
 }
