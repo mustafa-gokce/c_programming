@@ -28,6 +28,16 @@
 // one more, to notice a line that is too long
 #define WORD_LIMIT 5
 
+// the elements of the table of commands
+#define COMMAND_COUNT 8
+
+struct Command
+{
+    const char *name;                                             // the first word of a line
+    void (*run)(struct LoanList *list, char *words[], int count); // its function
+    const char *usage;                                            // the words to type
+};
+
 /*
  * Add the loan that the words describe.
  */
@@ -62,8 +72,16 @@ static void runAdd(struct LoanList *list, char *words[], const int count)
 /*
  * Print the loans, one row for each.
  */
-static void printLoans(const struct LoanList *list)
+static void runList(struct LoanList *list, char *words[], const int count)
 {
+    // every command has the same parameters
+    (void) words;
+    if (count != 1) {
+        fprintf(stderr, "Use: list\n");
+        return;
+    }
+
+    // one row for each loan
     for (int index = 0; index < list->count; ++index) {
         // the user counts from 1
         const struct Loan *loan = &list->loans[index];
@@ -73,6 +91,20 @@ static void printLoans(const struct LoanList *list)
         printf("%-12s %-12s", loan->name, loan->thing);
         printf(" day %3d\n", loan->day);
     }
+}
+
+/*
+ * Sort the loans by day and name.
+ */
+static void runSort(struct LoanList *list, char *words[], const int count)
+{
+    // the words are not needed here
+    (void) words;
+    if (count != 1) {
+        fprintf(stderr, "Use: sort\n");
+        return;
+    }
+    sortLoans(list);
 }
 
 /*
@@ -96,7 +128,7 @@ static void runBack(struct LoanList *list, char *words[], const int count)
 /*
  * Save the loans into the file that the words name.
  */
-static void runSave(const struct LoanList *list, char *words[], const int count)
+static void runSave(struct LoanList *list, char *words[], const int count)
 {
     // the second word is the file name
     if (count != SAVE_COUNT) {
@@ -137,7 +169,7 @@ static void runLoad(struct LoanList *list, char *words[], const int count)
 /*
  * Export the loans as bytes into the file that the words name.
  */
-static void runExport(const struct LoanList *list, char *words[], const int count)
+static void runExport(struct LoanList *list, char *words[], const int count)
 {
     // the second word is the file name
     if (count != EXPORT_COUNT) {
@@ -168,58 +200,30 @@ static void runImport(struct LoanList *list, char *words[], const int count)
     }
 }
 
+// one element for each command
+static const struct Command commands[COMMAND_COUNT] = {
+    {"add", runAdd, "add NAME THING DAY"},
+    {"list", runList, "list"},
+    {"sort", runSort, "sort"},
+    {"back", runBack, "back NUMBER"},
+    {"save", runSave, "save FILE"},
+    {"load", runLoad, "load FILE"},
+    {"export", runExport, "export FILE"},
+    {"import", runImport, "import FILE"},
+};
+
 void runCommand(struct LoanList *list, char *line)
 {
     // split the line into words
     char *words[WORD_LIMIT] = {NULL};
     const int count = splitWords(line, words, WORD_LIMIT);
 
-    // list is a command of one word
-    if (count == 1 && strcmp(words[0], "list") == 0) {
-        printLoans(list);
-        return;
+    // an empty line has no first word
+    for (int index = 0; count > 0 && index < COMMAND_COUNT; ++index) {
+        if (strcmp(words[0], commands[index].name) == 0) {
+            commands[index].run(list, words, count);
+            return;
+        }
     }
-
-    // sort changes the order of the list
-    if (count == 1 && strcmp(words[0], "sort") == 0) {
-        sortLoans(list);
-        return;
-    }
-
-    // back removes a loan
-    if (count > 0 && strcmp(words[0], "back") == 0) {
-        runBack(list, words, count);
-        return;
-    }
-
-    // save writes the loans into a file
-    if (count > 0 && strcmp(words[0], "save") == 0) {
-        runSave(list, words, count);
-        return;
-    }
-
-    // load reads the loans from a file
-    if (count > 0 && strcmp(words[0], "load") == 0) {
-        runLoad(list, words, count);
-        return;
-    }
-
-    // export writes a binary file
-    if (count > 0 && strcmp(words[0], "export") == 0) {
-        runExport(list, words, count);
-        return;
-    }
-
-    // import reads a binary file
-    if (count > 0 && strcmp(words[0], "import") == 0) {
-        runImport(list, words, count);
-        return;
-    }
-
-    // the first word names the command
-    if (count == 0 || strcmp(words[0], "add") != 0) {
-        fprintf(stderr, "Unknown command.\n");
-        return;
-    }
-    runAdd(list, words, count);
+    fprintf(stderr, "Unknown command.\n");
 }
