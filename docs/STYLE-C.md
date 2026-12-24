@@ -76,6 +76,7 @@ opens again follows the rules of that lecture.
 - C-306 A pointer to something that the function only reads points to `const`: `const char *text`.
 - C-307 Numbers and enums are passed by value, a struct through a pointer. A value parameter is `const` in the
   definition, unless the function changes it; the declaration has no `const`: `int getMinutes(int hour);`.
+  The small functions of the test header are written without it.
 - C-308 An array goes to a function together with its length: `int getSum(const int values[], int count)`. From the pointers on (L081) a text is
   `const char *text`.
 - C-309 **(tool)** Every function but `main` has a block comment above its first declaration.
