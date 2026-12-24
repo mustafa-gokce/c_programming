@@ -11,7 +11,7 @@ int main(void)
     addHours(&press, 8);
     printf("%s: %d of %d hours\n", press.name, press.timeSinceService, press.serviceInterval);
 
-    // add three more shifts and check again
+    // add three more shifts and check for a service
     addHours(&press, 24);
     if (isServiceDue(&press)) {
         printf("%s: service is due\n", press.name);
