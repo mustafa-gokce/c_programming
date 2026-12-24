@@ -1,6 +1,7 @@
 # Loan list
 
 A program that keeps a list of borrowed things: who has what, and since which day.
+`damaged.txt` has a day that no year has: `load damaged.txt` must refuse the file.
 
 ## Build
 
@@ -28,6 +29,9 @@ A short session, the words behind `>` are typed:
  1 anna         drill        day  12
  2 ben          tent         day   3
 > save loans.txt
+> load damaged.txt
+Line 2 is wrong.
+> load loans.txt
 > quit
 ```
 
