@@ -31,7 +31,7 @@ A short session, the words behind `>` are typed:
 > save loans.txt
 > load damaged.txt
 Line 2 is wrong.
-> load loans.txt
+> export loans.bin
 > quit
 ```
 
