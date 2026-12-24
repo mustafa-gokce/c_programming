@@ -14,14 +14,19 @@ cmake --build build
 
 ```sh
 ./build/pool
+cd build
+ctest --output-on-failure
 ```
 
 ## Output
 
 ```text
-first is block 0
-second is block 1
-third is block 0
-a job has 16 bytes
-a block has 16 bytes
+24 becomes 32
+4 becomes 16
+```
+
+The tests end with this line:
+
+```text
+100% tests passed out of 1
 ```
