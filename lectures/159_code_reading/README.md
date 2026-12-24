@@ -1,6 +1,6 @@
 # Explore an unknown program
 
-The program prints one column of a text file.
+The program prints one column of a text file. A line that starts with `#` is left out.
 It is written in another style than the course, to practise reading unknown code.
 
 ## Build
@@ -18,7 +18,6 @@ gcc -std=c99 -pedantic-errors -Wall -Wextra -g -Werror=return-type column.c -o c
 ## Output
 
 ```text
-who
 drill
 tent
 -
