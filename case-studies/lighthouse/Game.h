@@ -16,4 +16,10 @@ struct Game
  */
 bool walk(struct Game *game, enum DirectionType way);
 
+/*
+ * Answer one line of the player: a direction or look.
+ * It prints nothing, so that a test can check the answer.
+ */
+const char *play(struct Game *game, const char *line);
+
 #endif // LIGHTHOUSE_GAME_H
