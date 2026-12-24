@@ -35,7 +35,7 @@ static void testServiceDue(void)
  */
 static void testCountServiceDue(void)
 {
-    const struct Machine machines[] = {{"press", 500, 500}, {"drill", 200, 40}};
+    const struct Machine machines[] = {{"drill", 200, 40}, {"press", 500, 500}};
     CHECK_INT(countServiceDue(machines, 2), 1);
 }
 
