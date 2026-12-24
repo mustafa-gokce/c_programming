@@ -80,3 +80,26 @@ void freePool(struct Pool *pool)
     free(pool->blocks);
     free(pool);
 }
+
+void *takeBlock(struct Pool *pool)
+{
+    // pool must have a free block
+    union Block *block = pool->firstFree;
+    if (block == NULL) {
+        return NULL;
+    }
+
+    // take it out of the list
+    pool->firstFree = block->next;
+
+    // expose the block
+    return block;
+}
+
+void giveBlock(struct Pool *pool, void *block)
+{
+    // make it the first free block
+    union Block *returned = block;
+    returned->next = pool->firstFree;
+    pool->firstFree = returned;
+}

@@ -19,4 +19,17 @@ struct Pool *createPool(size_t size, int count);
  */
 void freePool(struct Pool *pool);
 
+/*
+ * Take a free block.
+ * The result is NULL when none is free.
+ * The block belongs to the pool.
+ * The caller frees it together with the pool.
+ */
+void *takeBlock(struct Pool *pool);
+
+/*
+ * Give a block of this pool back.
+ */
+void giveBlock(struct Pool *pool, void *block);
+
 #endif // POOL_POOL_H
