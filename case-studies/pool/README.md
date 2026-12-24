@@ -9,3 +9,8 @@ Build and run it in this folder:
 3. `./build/pool`
 4. `cd build`
 5. `ctest --output-on-failure`
+
+`jobs.c` compares the time of the pool with the time of `malloc`. Build it with the optimizer and run it a few times:
+
+1. `gcc -std=c99 -pedantic-errors -Wall -Wextra -g -Werror=return-type -O2 jobs.c src/Pool.c -o jobs`
+2. `./jobs`
