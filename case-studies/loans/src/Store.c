@@ -144,6 +144,24 @@ int loadText(struct LoanList *list, const char *path)
 }
 
 /*
+ * Check a loan that was read as bytes.
+ */
+static bool isGoodLoan(const struct Loan *loan)
+{
+    // without '\0' a text has no end
+    if (memchr(loan->name, '\0', TEXT_SIZE) == NULL) {
+        return false;
+    }
+    if (memchr(loan->thing, '\0', TEXT_SIZE) == NULL) {
+        return false;
+    }
+
+    // the same rules as for the user
+    struct Loan checked = {0};
+    return makeLoan(&checked, loan->name, loan->thing, loan->day);
+}
+
+/*
  * Add the loans of a binary file to the list.
  * The first failure ends the reading.
  */
@@ -168,6 +186,9 @@ static bool readLoans(FILE *file, struct LoanList *list)
     for (int index = 0; index < count; ++index) {
         struct Loan loan = {0};
         if (fread(&loan, sizeof(loan), 1, file) != 1) {
+            return false;
+        }
+        if (!isGoodLoan(&loan)) {
             return false;
         }
         if (!addLoan(list, &loan)) {
