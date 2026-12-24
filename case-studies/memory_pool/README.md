@@ -21,8 +21,8 @@ ctest --output-on-failure
 ## Output
 
 ```text
-4 blocks for 8 bytes each
-4 blocks for 24 bytes each
+jobs 1 and 2
+from first to second: 32 bytes
 ```
 
 The tests end with this line:
