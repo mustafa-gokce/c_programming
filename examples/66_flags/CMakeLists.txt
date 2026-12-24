@@ -8,3 +8,9 @@ add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
 # program
 add_executable(main main.c)
+
+# tests
+enable_testing()
+add_executable(test_Flags test_Flags.c)
+target_include_directories(test_Flags PRIVATE ../common)
+add_test(NAME test_Flags COMMAND test_Flags)
