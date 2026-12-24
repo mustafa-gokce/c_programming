@@ -3,7 +3,7 @@
 #include "Number.h"
 
 /*
- * A whole number is accepted, also with a minus and with blanks in front of it.
+ * A whole number is accepted, also with a minus and with spaces in front of it.
  */
 static void testNumber(void)
 {
