@@ -31,3 +31,4 @@ lectures/140_ifdef/ C-208 the lecture shows #ifdef, which learners read in other
 lectures/140_ifdef/Log.h C-311 the lecture shows a header that changes with DEBUG
 case-studies/memory_pool/main.c C-607 the memory of a block has no first value
 case-studies/loan_list/src/Command.c C-905 this source is the terminal of the program
+case-studies/memory_pool/src/Pool.c C-806 long double is a type of its own and the largest usual one
