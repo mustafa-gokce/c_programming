@@ -4,7 +4,7 @@
 #include <string.h>
 
 /*
- * Is the player in the kitchen, with the key still there?
+ * Check whether the player is in the kitchen and the key is still there.
  */
 static bool isKeyHere(const struct Game *game)
 {
