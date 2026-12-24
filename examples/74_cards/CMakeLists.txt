@@ -6,6 +6,10 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
+# program
+add_executable(main main.c src/Card.c ../common/Line.c)
+target_include_directories(main PRIVATE ../common)
+
 # tests
 enable_testing()
 add_executable(test_Card tests/test_Card.c src/Card.c)
