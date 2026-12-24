@@ -54,6 +54,16 @@ int main(void)
             continue;
         }
 
+        // the game comes from the file
+        if (strcmp(line, "load") == 0) {
+            if (!loadGame(&game, SAVE_FILE)) {
+                fprintf(stderr, "Cannot load the game.\n");
+                continue;
+            }
+            printf("Game loaded.\n");
+            continue;
+        }
+
         // any other line is for the game
         printf("%s\n", play(&game, line));
 
