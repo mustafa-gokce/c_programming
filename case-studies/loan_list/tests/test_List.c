@@ -35,6 +35,40 @@ static void testListGrows(void)
 }
 
 /*
+ * A middle, the first and the last loan can be removed, and no other.
+ */
+static void testRemoveLoan(void)
+{
+    // four loans fill the array, the days are 1 to 4
+    struct LoanList list = {0};
+    struct Loan loan = {"ben", "tent", 0};
+    for (int day = 1; day <= 4; ++day) {
+        loan.day = day;
+        CHECK_TRUE(addLoan(&list, &loan));
+    }
+
+    // remove a middle one, the later ones must move forward
+    CHECK_TRUE(removeLoan(&list, 1));
+    CHECK_INT(list.count, 3);
+    CHECK_INT(list.loans[1].day, 3);
+    CHECK_INT(list.loans[2].day, 4);
+
+    // remove the first one, days 3 and 4 must stay
+    CHECK_TRUE(removeLoan(&list, 0));
+    CHECK_INT(list.loans[0].day, 3);
+
+    // remove the last one, nothing must move
+    CHECK_TRUE(removeLoan(&list, 1));
+    CHECK_INT(list.count, 1);
+    CHECK_INT(list.loans[0].day, 3);
+
+    // check the borders, only index 0 has a loan
+    CHECK_TRUE(!removeLoan(&list, -1));
+    CHECK_TRUE(!removeLoan(&list, 1));
+    freeLoans(&list);
+}
+
+/*
  * A freed list is empty again.
  */
 static void testFreeLoans(void)
@@ -53,6 +87,7 @@ int main(void)
     // run every test
     testFirstLoan();
     testListGrows();
+    testRemoveLoan();
     testFreeLoans();
 
     // tell the result
