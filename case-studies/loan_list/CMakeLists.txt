@@ -85,6 +85,7 @@ endfunction()
 enable_testing()
 add_unit_test(test_Loan)
 add_unit_test(test_List)
+add_unit_test(test_Store)
 add_unit_test(test_Command)
 
 # test that compiles List.c itself, so it is not linked to the library
