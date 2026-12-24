@@ -8,3 +8,7 @@ add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
 # program
 add_executable(main main.c)
+
+# the program that adds up the rides
+add_executable(sum sum.c ../common/Line.c ../common/Number.c)
+target_include_directories(sum PRIVATE ../common)
