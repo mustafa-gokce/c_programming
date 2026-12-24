@@ -21,8 +21,8 @@ ctest --output-on-failure
 ## Output
 
 ```text
-24 becomes 32
-4 becomes 16
+4 blocks for 8 bytes each
+4 blocks for 24 bytes each
 ```
 
 The tests end with this line:
