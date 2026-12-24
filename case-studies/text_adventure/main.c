@@ -2,11 +2,21 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "Game.h"
 #include "Line.h"
-#include "World.h"
+#include "include/Game.h"
+#include "include/Save.h"
+#include "include/Settings.h"
+#include "include/World.h"
 
-#define LINE_SIZE 32 // room for 31 characters and '\0'
+/*
+ * Run one command of the player and get whether the game goes on.
+ */
+static bool runCommand(struct Game *game, const char *line);
+
+/*
+ * Save the game and tell the player whether it worked.
+ */
+static void runSave(const struct Game *game);
 
 int main(void)
 {
@@ -34,19 +44,48 @@ int main(void)
             continue;
         }
 
-        // check the word quit
-        if (strcmp(line, "quit") == 0) {
-            break;
-        }
-
-        // give any other line to the game
-        printf("%s\n", play(&game, line));
-
-        // check the lamp room, it ends the game
-        if (game.place == &Rooms[ROOM_LAMP]) {
-            printf("You switch on the lamp. You win!\n");
+        // game must go on
+        if (!runCommand(&game, line)) {
             break;
         }
     }
     return 0;
+}
+
+static bool runCommand(struct Game *game, const char *line)
+{
+    // check the word quit
+    if (strcmp(line, "quit") == 0) {
+        return false;
+    }
+
+    // check the word save
+    if (strcmp(line, "save") == 0) {
+        runSave(game);
+        return true;
+    }
+
+    // give any other line to the game
+    printf("%s\n", play(game, line));
+
+    // check the lamp room, it ends the game
+    if (game->place == &Rooms[ROOM_LAMP]) {
+        printf("You switch on the lamp. You win!\n");
+        return false;
+    }
+
+    // the game goes on
+    return true;
+}
+
+static void runSave(const struct Game *game)
+{
+    // game must be in the file
+    if (!saveGame(game, SAVE_FILE)) {
+        fprintf(stderr, "Cannot save the game.\n");
+        return;
+    }
+
+    // notify the user
+    printf("Game saved.\n");
 }

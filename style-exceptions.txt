@@ -17,7 +17,6 @@ lectures/024_while_loop/ C-603 ++ is taught in L025
 lectures/030_random_numbers/ C-906 the throws differ from run to run, so the seed is the time
 lectures/039_header_files/Day.h C-301 a value in a header shows what the guard is for
 lectures/046_macros/ C-902 the lecture shows what a macro with a parameter is
-case-studies/text_adventure/ C-201 the folders are taught in L106, the game gets them in L117
 lectures/048_common/testing.h C-301 a test needs only one include and no second source, L048 explains the static names
 lectures/051_arrays/too_far.c C-611 the 7 that becomes 10 stands in the loop
 lectures/058_arrays_exercise/test_Lockers.c T-111 CHECK_TRUE is written in L077
