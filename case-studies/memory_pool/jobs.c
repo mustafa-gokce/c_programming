@@ -107,6 +107,7 @@ static bool runSteps(struct Pool *pool, int64_t *sum)
 {
     // start with empty places
     struct Job *places[PLACE_COUNT] = {NULL};
+    bool done = true;
 
     // set the seed, so both runs get the same random places
     srand(SEED);
@@ -118,7 +119,8 @@ static bool runSteps(struct Pool *pool, int64_t *sum)
             places[place] = takeJob(pool);
             if (places[place] == NULL) {
                 fprintf(stderr, MEMORY_MESSAGE);
-                return false;
+                done = false;
+                break;
             }
 
             // use the step as the number of the job
@@ -133,13 +135,13 @@ static bool runSteps(struct Pool *pool, int64_t *sum)
         }
     }
 
-    // give back the jobs that are left
+    // give back the jobs that are left, also after an error
     for (int place = 0; place < PLACE_COUNT; ++place) {
         if (places[place] != NULL) {
             giveJob(pool, places[place]);
         }
     }
 
-    // expose that every step had its memory
-    return true;
+    // expose whether every step had its memory
+    return done;
 }
