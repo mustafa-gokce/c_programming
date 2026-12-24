@@ -15,5 +15,6 @@ examples/69_macros/ C-902 the lecture shows the mistakes of macros with a parame
 examples/70_log/ C-902 LOG needs a macro, it takes the file and line of its caller
 examples/70_log/ C-208 the lecture shows #ifdef, which learners read in other code
 examples/71_styles/main.c all the lecture shows the short forms of other code beside those of the course
+examples/72_cleanup/ C-612 the lecture shows goto for the cleanup, as other code uses it
 case-studies/loans/tests/test_NoMemory.c C-404 the realloc that fails passes the real answer on
 case-studies/pool/src/Pool.c C-806 long double is a type of its own and the largest usual one
