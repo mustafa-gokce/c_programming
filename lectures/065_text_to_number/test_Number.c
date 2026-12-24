@@ -3,13 +3,16 @@
 #include "Number.h"
 
 /*
- * A whole number is accepted, also with a minus and with blanks around it.
+ * A whole number is accepted, also with a minus and with blanks in front of it.
  */
 static void testNumber(void)
 {
-    CHECK_INT(isNumber("12"), true);
-    CHECK_INT(isNumber("-1"), true);
-    CHECK_INT(isNumber(" 12 "), true);
+    int number = 0;
+    CHECK_TRUE(readNumber("12", &number));
+    CHECK_INT(number, 12);
+    CHECK_TRUE(readNumber("-1", &number));
+    CHECK_INT(number, -1);
+    CHECK_TRUE(readNumber(" 12", &number));
 }
 
 /*
@@ -17,9 +20,11 @@ static void testNumber(void)
  */
 static void testMoreBehind(void)
 {
-    CHECK_INT(isNumber("12abc"), false);
-    CHECK_INT(isNumber("3.7"), false);
-    CHECK_INT(isNumber("12 13"), false);
+    int number = 0;
+    CHECK_TRUE(!readNumber("12abc", &number));
+    CHECK_TRUE(!readNumber("3.7", &number));
+    CHECK_TRUE(!readNumber("12 13", &number));
+    CHECK_TRUE(!readNumber("12 ", &number));
 }
 
 /*
@@ -27,8 +32,18 @@ static void testMoreBehind(void)
  */
 static void testNoNumber(void)
 {
-    CHECK_INT(isNumber("abc"), false);
-    CHECK_INT(isNumber(""), false);
+    int number = 0;
+    CHECK_TRUE(!readNumber("abc", &number));
+    CHECK_TRUE(!readNumber("", &number));
+}
+
+/*
+ * A number that is too large for an int is refused.
+ */
+static void testTooLarge(void)
+{
+    int number = 0;
+    CHECK_TRUE(!readNumber("99999999999", &number));
 }
 
 int main(void)
@@ -37,6 +52,7 @@ int main(void)
     testNumber();
     testMoreBehind();
     testNoNumber();
+    testTooLarge();
 
     // tell the result
     return testResult();
