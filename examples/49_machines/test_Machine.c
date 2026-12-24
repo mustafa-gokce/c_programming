@@ -29,12 +29,42 @@ static void testServiceDue(void)
     CHECK_INT(true, isServiceDue(&press));
 }
 
+/*
+ * Only the machines at their interval are counted.
+ */
+static void testCountServiceDue(void)
+{
+    const struct Machine machines[] = {{"press", 500, 500}, {"drill", 200, 40}};
+    CHECK_INT(1, countServiceDue(machines, 2));
+}
+
+/*
+ * The answer is the address of the element with this name.
+ */
+static void testMachineFound(void)
+{
+    const struct Machine machines[] = {{"press", 500, 500}, {"drill", 200, 40}};
+    CHECK_TRUE(getMachineWithName(machines, 2, "drill") == &machines[1]);
+}
+
+/*
+ * For an unknown name the answer is NULL.
+ */
+static void testMachineNotFound(void)
+{
+    const struct Machine machines[] = {{"press", 500, 500}, {"drill", 200, 40}};
+    CHECK_TRUE(getMachineWithName(machines, 2, "lathe") == NULL);
+}
+
 int main(void)
 {
     // run the tests
     testAddHours();
     testServiceNotDue();
     testServiceDue();
+    testCountServiceDue();
+    testMachineFound();
+    testMachineNotFound();
 
     // the counts and the exit code
     return testResult();
