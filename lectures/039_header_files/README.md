@@ -3,6 +3,7 @@
 The program works out the minutes between two times of a day.
 The functions stand in `Minutes.c`, their declarations in `Minutes.h`.
 `Day.h` has the length of a day, and `test_Minutes.c` checks the functions.
+The `Makefile` builds the program without CMake: `make`, then `./main`.
 
 ## Build
 
@@ -10,6 +11,8 @@ The functions stand in `Minutes.c`, their declarations in `Minutes.h`.
 cmake -S . -B build
 cmake --build build
 ```
+
+On Windows with WinLibs, make is called `mingw32-make`.
 
 ## Run
 
