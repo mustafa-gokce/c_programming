@@ -6,6 +6,19 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
+# program
+add_executable(
+    loans
+    main.c
+    src/Command.c
+    src/List.c
+    src/Loan.c
+    ../../examples/common/Line.c
+    ../../examples/common/Number.c
+    ../../examples/common/Words.c
+)
+target_include_directories(loans PRIVATE ../../examples/common)
+
 # tests
 enable_testing()
 add_executable(test_Loan tests/test_Loan.c src/Loan.c)
