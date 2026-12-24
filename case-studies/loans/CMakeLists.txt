@@ -43,3 +43,6 @@ add_executable(
 )
 target_include_directories(test_Command PRIVATE ../../examples/common)
 add_test(NAME test_Command COMMAND test_Command)
+add_executable(test_Store tests/test_Store.c src/Store.c src/Loan.c)
+target_include_directories(test_Store PRIVATE ../../examples/common)
+add_test(NAME test_Store COMMAND test_Store)
