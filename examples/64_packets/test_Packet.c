@@ -4,6 +4,16 @@
 #include "testing.h"
 
 /*
+ * Add three packets: 400 is first, 60 in the middle, 1500 last.
+ */
+static void addThree(struct Packet **first)
+{
+    CHECK_TRUE(addFront(first, 1500));
+    CHECK_TRUE(addFront(first, 60));
+    CHECK_TRUE(addFront(first, 400));
+}
+
+/*
  * The total is the size of all three packets.
  */
 static void testThreePackets(void)
@@ -42,12 +52,64 @@ static void testFreePackets(void)
     CHECK_TRUE(first == NULL);
 }
 
+/*
+ * The first packet can be removed.
+ */
+static void testRemoveFirst(void)
+{
+    struct Packet *first = NULL;
+    addThree(&first);
+    CHECK_TRUE(removePacket(&first, 400));
+    CHECK_INT(1560, getTotalSize(first));
+    freePackets(&first);
+}
+
+/*
+ * A packet in the middle can be removed.
+ */
+static void testRemoveMiddle(void)
+{
+    struct Packet *first = NULL;
+    addThree(&first);
+    CHECK_TRUE(removePacket(&first, 60));
+    CHECK_INT(1900, getTotalSize(first));
+    freePackets(&first);
+}
+
+/*
+ * The last packet can be removed.
+ */
+static void testRemoveLast(void)
+{
+    struct Packet *first = NULL;
+    addThree(&first);
+    CHECK_TRUE(removePacket(&first, 1500));
+    CHECK_INT(460, getTotalSize(first));
+    freePackets(&first);
+}
+
+/*
+ * A size that is not there removes nothing.
+ */
+static void testRemoveNone(void)
+{
+    struct Packet *first = NULL;
+    addThree(&first);
+    CHECK_TRUE(!removePacket(&first, 100));
+    CHECK_INT(1960, getTotalSize(first));
+    freePackets(&first);
+}
+
 int main(void)
 {
     // run the tests
     testThreePackets();
     testAddFront();
     testFreePackets();
+    testRemoveFirst();
+    testRemoveMiddle();
+    testRemoveLast();
+    testRemoveNone();
 
     // the counts and the exit code
     return testResult();
