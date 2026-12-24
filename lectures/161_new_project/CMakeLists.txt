@@ -55,6 +55,14 @@ endif()
 add_library(${PROJECT_NAME}_lib
     include/Settings.h
     include/Card.h src/Card.c
+    ../048_common/Line.h ../048_common/Line.c
+)
+
+# program
+add_executable(${PROJECT_NAME} main.c)
+target_include_directories(${PROJECT_NAME} PRIVATE ../048_common)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    ${PROJECT_NAME}_lib
 )
 
 # function to add one test
