@@ -17,3 +17,14 @@ add_test(NAME test_List COMMAND test_List)
 add_executable(test_NoMemory tests/test_NoMemory.c)
 target_include_directories(test_NoMemory PRIVATE ../../examples/common)
 add_test(NAME test_NoMemory COMMAND test_NoMemory)
+add_executable(
+    test_Command
+    tests/test_Command.c
+    src/Command.c
+    src/List.c
+    src/Loan.c
+    ../../examples/common/Number.c
+    ../../examples/common/Words.c
+)
+target_include_directories(test_Command PRIVATE ../../examples/common)
+add_test(NAME test_Command COMMAND test_Command)
