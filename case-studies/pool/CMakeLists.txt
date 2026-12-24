@@ -8,6 +8,7 @@ add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
 # program
 add_executable(pool main.c src/Pool.c)
+add_executable(jobs jobs.c src/Pool.c)
 
 # tests
 enable_testing()
