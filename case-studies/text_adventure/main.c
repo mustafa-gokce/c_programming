@@ -41,6 +41,12 @@ int main(void)
 
         // give any other line to the game
         printf("%s\n", play(&game, line));
+
+        // check the lamp room, it ends the game
+        if (game.place == &Rooms[ROOM_LAMP]) {
+            printf("You switch on the lamp. You win!\n");
+            break;
+        }
     }
     return 0;
 }
