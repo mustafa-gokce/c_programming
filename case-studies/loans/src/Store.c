@@ -2,6 +2,9 @@
 
 #include <stdio.h>
 
+// name, thing and day
+#define VALUE_COUNT 3
+
 bool saveText(const struct LoanList *list, const char *path)
 {
     // "w" replaces an old file
@@ -25,4 +28,22 @@ bool saveText(const struct LoanList *list, const char *path)
         isWritten = false;
     }
     return isWritten;
+}
+
+bool readLoan(const char *line, struct Loan *loan)
+{
+    // %23[^;] takes up to 23 characters before a semicolon
+    char name[TEXT_SIZE] = "";
+    char thing[TEXT_SIZE] = "";
+    int day = 0;
+    char rest = '\0';
+    const int count = sscanf(line, "%23[^;];%23[^;];%3d%c", name, thing, &day, &rest);
+
+    // %c finds a character behind the day: 4 values
+    if (count != VALUE_COUNT) {
+        return false;
+    }
+
+    // the same rules as for the user
+    return makeLoan(loan, name, thing, day);
 }
