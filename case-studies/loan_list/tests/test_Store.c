@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 #include "testing.h"
 
@@ -147,6 +148,29 @@ static void testLoadBytes(void)
     freeLoans(&list);
 }
 
+/*
+ * A binary file with a damaged loan is refused.
+ */
+static void testDamagedLoan(void)
+{
+    // 24 letters x leave no room for '\0'
+    struct Loan loans[] = {{"ben", "tent", 20}};
+    const struct LoanList damaged = {loans, 1, 1};
+    memset(loans[0].name, 'x', TEXT_SIZE);
+    CHECK_TRUE(saveBytes(&damaged, "name.bin"));
+
+    // a good name, but no year has day 400
+    snprintf(loans[0].name, TEXT_SIZE, "ben");
+    loans[0].day = 400;
+    CHECK_TRUE(saveBytes(&damaged, "day.bin"));
+
+    // both files must be refused
+    struct LoanList list = {0};
+    CHECK_TRUE(!loadBytes(&list, "name.bin"));
+    CHECK_TRUE(!loadBytes(&list, "day.bin"));
+    freeLoans(&list);
+}
+
 int main(void)
 {
     // run every test
@@ -157,6 +181,7 @@ int main(void)
     testSaveBytes();
     testSaveEmpty();
     testLoadBytes();
+    testDamagedLoan();
 
     // tell the result
     return testResult();
