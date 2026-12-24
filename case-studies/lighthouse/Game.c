@@ -4,11 +4,38 @@
 #include <string.h>
 
 /*
- * Get the description of the room where the player is.
+ * Is the player in the kitchen, with the key still there?
+ */
+static bool isKeyHere(const struct Game *game)
+{
+    return game->place == &rooms[ROOM_KITCHEN] && !game->hasKey;
+}
+
+/*
+ * Get the description of the room, with the key if it is here.
  */
 static const char *look(const struct Game *game)
 {
+    // the kitchen while the key is there
+    if (isKeyHere(game)) {
+        return "You are in the kitchen. There is a key.";
+    }
     return game->place->description;
+}
+
+/*
+ * Take the key if it is here, and get the answer.
+ */
+static const char *takeKey(struct Game *game)
+{
+    // wrong room, or taken already
+    if (!isKeyHere(game)) {
+        return "There is no key here.";
+    }
+
+    // now the player has it
+    game->hasKey = true;
+    return "You take the key.";
 }
 
 bool walk(struct Game *game, const enum DirectionType way)
@@ -49,6 +76,11 @@ const char *play(struct Game *game, const char *line)
     // show the room again
     if (strcmp(line, "look") == 0) {
         return look(game);
+    }
+
+    // pick up the key
+    if (strcmp(line, "take key") == 0) {
+        return takeKey(game);
     }
     return "I do not know this word.";
 }

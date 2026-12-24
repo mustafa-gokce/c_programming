@@ -8,6 +8,7 @@
 struct Game
 {
     const struct Room *place; // where the player is
+    bool hasKey;              // the player has the key
 };
 
 /*
@@ -17,7 +18,7 @@ struct Game
 bool walk(struct Game *game, enum DirectionType way);
 
 /*
- * Answer one line of the player: a direction or look.
+ * Answer one line of the player: a direction, look or take key.
  * It prints nothing, so that a test can check the answer.
  */
 const char *play(struct Game *game, const char *line);
