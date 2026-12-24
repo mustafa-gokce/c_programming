@@ -197,6 +197,12 @@ void runCommand(struct LoanList *list, char *line)
         return;
     }
 
+    // check the word sort, it stands alone
+    if (count == 1 && strcmp(words[0], "sort") == 0) {
+        sortLoans(list);
+        return;
+    }
+
     // check the word back
     if (strcmp(words[0], "back") == 0) {
         runBack(list, words, count);
