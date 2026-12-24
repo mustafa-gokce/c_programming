@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "../include/Store.h"
 #include "Number.h"
 #include "Words.h"
 
@@ -11,6 +12,9 @@
 
 // the word back and a number
 #define BACK_COUNT 2
+
+// the word save and a file name
+#define SAVE_COUNT 2
 
 // one more, to notice a line that is too long
 #define WORD_LIMIT 5
@@ -80,6 +84,23 @@ static void runBack(struct LoanList *list, char *words[], const int count)
     }
 }
 
+/*
+ * Save the loans into the file that the words name.
+ */
+static void runSave(const struct LoanList *list, char *words[], const int count)
+{
+    // the second word is the file name
+    if (count != SAVE_COUNT) {
+        fprintf(stderr, "Use: save FILE\n");
+        return;
+    }
+
+    // a missing folder or a full disk
+    if (!saveText(list, words[1])) {
+        fprintf(stderr, "Cannot write the file.\n");
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // split the line into words
@@ -95,6 +116,12 @@ void runCommand(struct LoanList *list, char *line)
     // back removes a loan
     if (count > 0 && strcmp(words[0], "back") == 0) {
         runBack(list, words, count);
+        return;
+    }
+
+    // save writes the loans into a file
+    if (count > 0 && strcmp(words[0], "save") == 0) {
+        runSave(list, words, count);
         return;
     }
 
