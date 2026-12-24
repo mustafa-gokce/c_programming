@@ -6,6 +6,13 @@
 // only Pool.c knows the members
 struct Pool;
 
+// what giveBlock found out
+enum GiveType {
+    GIVE_DONE = 0, // the block is free again
+    GIVE_FOREIGN,  // not the start of a block of this pool
+    GIVE_TWICE     // the block is free already
+};
+
 /*
  * Create a pool of count blocks, each with room for size bytes.
  * Both numbers are at least 1.
@@ -28,7 +35,9 @@ void *takeBlock(struct Pool *pool);
 
 /*
  * Give a block of this pool back.
+ * The answer says whether it worked.
+ * A wrong address changes nothing.
  */
-void giveBlock(struct Pool *pool, void *block);
+enum GiveType giveBlock(struct Pool *pool, void *block);
 
 #endif // POOL_POOL_H
