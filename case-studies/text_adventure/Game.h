@@ -9,8 +9,8 @@
  * The result of one step.
  */
 enum WalkType {
-    WALK_WALL = 0,   // no way in this direction
-    WALK_DONE = 1,   // the player is in the next room
+    WALK_DONE = 0,   // the player is in the next room
+    WALK_WALL = 1,   // no way in this direction
     WALK_LOCKED = 2, // the key is missing
 };
 
