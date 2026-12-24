@@ -70,3 +70,21 @@ void destroyPool(struct Pool *pool)
     free(pool->blocks);
     free(pool);
 }
+
+void *takeBlock(struct Pool *pool)
+{
+    // the front of the list, or NULL
+    union Block *block = pool->firstFree;
+    if (block != NULL) {
+        pool->firstFree = block->next;
+    }
+    return block;
+}
+
+void giveBlock(struct Pool *pool, void *block)
+{
+    // it becomes the first free one
+    union Block *returned = block;
+    returned->next = pool->firstFree;
+    pool->firstFree = returned;
+}
