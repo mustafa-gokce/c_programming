@@ -28,5 +28,5 @@ The tests end with this line:
 The test program itself prints:
 
 ```text
-checks: 1, failed: 0
+checks: 7, failed: 0
 ```
