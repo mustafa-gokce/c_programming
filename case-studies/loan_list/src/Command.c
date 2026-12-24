@@ -7,9 +7,11 @@
 #include "Words.h"
 
 #define ADD_COUNT 4                // the words add, name, thing and day
+#define BACK_COUNT 2               // the word back and a number
 #define WORD_LIMIT (ADD_COUNT + 1) // one more, to notice a line that is too long
 
 #define UNKNOWN_MESSAGE "Unknown command.\n" // answer to a line without a command
+#define BACK_MESSAGE "Use: back NUMBER\n"    // answer to a wrong line with back
 
 /*
  * Add the loan that the words describe.
@@ -58,6 +60,36 @@ static void printLoans(const struct LoanList *list)
     }
 }
 
+/*
+ * Remove the loan of a thing that is back.
+ */
+static void runBack(struct LoanList *list, char *words[], const int count)
+{
+    // line must have a second word
+    if (count != BACK_COUNT) {
+        fprintf(stderr, BACK_MESSAGE);
+        return;
+    }
+
+    // second word must be a number
+    int number = 0;
+    if (!readNumber(words[1], &number)) {
+        fprintf(stderr, BACK_MESSAGE);
+        return;
+    }
+
+    // number must be positive, the user counts from 1
+    if (number < 1) {
+        fprintf(stderr, BACK_MESSAGE);
+        return;
+    }
+
+    // list must have this loan, its array starts at index 0
+    if (!removeLoan(list, number - 1)) {
+        fprintf(stderr, "No loan has this number.\n");
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // line must have a word, splitWords cuts it into words
@@ -71,6 +103,12 @@ void runCommand(struct LoanList *list, char *line)
     // check the word list, it stands alone
     if (count == 1 && strcmp(words[0], "list") == 0) {
         printLoans(list);
+        return;
+    }
+
+    // check the word back
+    if (strcmp(words[0], "back") == 0) {
+        runBack(list, words, count);
         return;
     }
 
