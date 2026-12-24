@@ -57,7 +57,7 @@ bool readLoan(const char *line, struct Loan *loan)
  * Add the loan of each line of the file to the list.
  * The first failure ends the reading.
  */
-static int readLoans(FILE *file, struct LoanList *list)
+static int readLines(FILE *file, struct LoanList *list)
 {
     // read the first line
     char line[LINE_SIZE] = "";
@@ -95,7 +95,7 @@ int loadText(struct LoanList *list, const char *path)
 
     // a second list: the old loans stay
     struct LoanList loaded = {0};
-    const int result = readLoans(file, &loaded);
+    const int result = readLines(file, &loaded);
     fclose(file);
 
     // free the half-filled list
