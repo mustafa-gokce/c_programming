@@ -1,24 +1,32 @@
 #include "../include/Game.h"
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <string.h>
 
 /*
- * Check whether the player is in the kitchen and the key is still there.
+ * Check whether the player is in the room of an item and the item is still there.
  */
-static bool isKeyHere(const struct Game *game)
+static bool isItemHere(const struct Game *game,
+                       const enum RoomType room,
+                       const enum ItemFlagType item)
 {
-    return game->place == &Rooms[ROOM_KITCHEN] && !game->keyTaken;
+    return game->place == &Rooms[room] && (game->items & item) == 0;
 }
 
 /*
- * Get the description of the room, with the key if it is here.
+ * Get the description of the room, with the item that is here.
  */
 static const char *look(const struct Game *game)
 {
     // look for the key
-    if (isKeyHere(game)) {
+    if (isItemHere(game, ROOM_KITCHEN, ITEM_FLAG_KEY)) {
         return "You are in the kitchen. There is a key.";
+    }
+
+    // look for the shell
+    if (isItemHere(game, ROOM_BEACH, ITEM_FLAG_SHELL)) {
+        return "You are on the beach. There is a shell.";
     }
 
     // every other text belongs to its room
@@ -26,20 +34,24 @@ static const char *look(const struct Game *game)
 }
 
 /*
- * Take the key if it is here, and get the answer.
+ * Take the item of this room if it is here, and get the answer.
  */
-static const char *takeKey(struct Game *game)
+static const char *takeItem(struct Game *game,
+                            const enum RoomType room,
+                            const enum ItemFlagType item,
+                            const char *success,
+                            const char *failure)
 {
-    // key must be here
-    if (!isKeyHere(game)) {
-        return "There is no key here.";
+    // item must be here
+    if (!isItemHere(game, room, item)) {
+        return failure;
     }
 
-    // take the key
-    game->keyTaken = true;
+    // set the bit of the item
+    game->items |= item;
 
-    // the player holds the key
-    return "You take the key.";
+    // the player holds the item
+    return success;
 }
 
 /*
@@ -73,7 +85,7 @@ enum WalkType walk(struct Game *game, const enum DirectionType way)
     }
 
     // player must have the key for the lamp room
-    if (next == &Rooms[ROOM_LAMP] && !game->keyTaken) {
+    if (next == &Rooms[ROOM_LAMP] && (game->items & ITEM_FLAG_KEY) == 0) {
         return WALK_LOCKED;
     }
 
@@ -108,7 +120,20 @@ const char *play(struct Game *game, const char *line)
 
     // check the words take key
     if (strcmp(line, "take key") == 0) {
-        return takeKey(game);
+        return takeItem(game,
+                        ROOM_KITCHEN,
+                        ITEM_FLAG_KEY,
+                        "You take the key.",
+                        "There is no key here.");
+    }
+
+    // check the words take shell
+    if (strcmp(line, "take shell") == 0) {
+        return takeItem(game,
+                        ROOM_BEACH,
+                        ITEM_FLAG_SHELL,
+                        "You take the shell.",
+                        "There is no shell here.");
     }
 
     // no word of the game fits

@@ -9,13 +9,13 @@
 #include "Words.h"
 
 #define SAVE_SIZE 32 // room for 31 characters and '\0', the line of a save file
-#define SAVE_COUNT 2 // the room and the key
+#define SAVE_COUNT 2 // the room and the items
 
 /*
  * Read the two numbers of the save file at path.
  * The result is false when it has no line of two numbers.
  */
-static bool readSave(const char *path, int *room, int *key)
+static bool readSave(const char *path, int *room, int *items)
 {
     // file must open
     FILE *file = fopen(path, "r");
@@ -43,8 +43,8 @@ static bool readSave(const char *path, int *room, int *key)
         return false;
     }
 
-    // key must be a number
-    if (!readNumber(words[1], key)) {
+    // items must be a number
+    if (!readNumber(words[1], items)) {
         return false;
     }
 
@@ -55,20 +55,20 @@ static bool readSave(const char *path, int *room, int *key)
 /*
  * Check whether the player can reach a game with these numbers.
  */
-static bool isPossible(const int room, const int key)
+static bool isPossible(const int room, const int items)
 {
     // room must be in the table
     if (room < 0 || room >= ROOM_COUNT) {
         return false;
     }
 
-    // key must be 0 or 1
-    if (key < 0 || key > 1) {
+    // each bit must belong to an item, any other bit is larger than all items together
+    if (items < 0 || items > ITEM_ALL) {
         return false;
     }
 
     // player must have the key for the lamp room
-    if (room == ROOM_LAMP && key == 0) {
+    if (room == ROOM_LAMP && (items & ITEM_FLAG_KEY) == 0) {
         return false;
     }
 
@@ -86,7 +86,7 @@ bool saveGame(const struct Game *game, const char *path)
 
     // write the index of the room, not its address
     const int room = (int) (game->place - Rooms);
-    const bool written = fprintf(file, "%d %d\n", room, game->keyTaken) >= 0;
+    const bool written = fprintf(file, "%d %u\n", room, game->items) >= 0;
 
     // file must close, a full disk may show only now
     if (fclose(file) != 0) {
@@ -101,19 +101,19 @@ bool loadGame(struct Game *game, const char *path)
 {
     // file must hold two numbers
     int room = 0;
-    int key = 0;
-    if (!readSave(path, &room, &key)) {
+    int items = 0;
+    if (!readSave(path, &room, &items)) {
         return false;
     }
 
     // numbers must make a possible game
-    if (!isPossible(room, key)) {
+    if (!isPossible(room, items)) {
         return false;
     }
 
     // change the game, the values are right
     game->place = &Rooms[room];
-    game->keyTaken = key != 0;
+    game->items = items;
 
     // the saved game goes on
     return true;

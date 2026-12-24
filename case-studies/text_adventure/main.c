@@ -26,7 +26,7 @@ static void runLoad(struct Game *game);
 int main(void)
 {
     // the player starts on the beach
-    struct Game game = {&Rooms[ROOM_BEACH], false};
+    struct Game game = {&Rooms[ROOM_BEACH], 0};
     printf("%s\n", play(&game, "look"));
 
     // answer each line
