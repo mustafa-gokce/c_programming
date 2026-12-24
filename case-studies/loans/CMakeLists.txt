@@ -38,11 +38,19 @@ add_executable(
     src/List.c
     src/Loan.c
     src/Store.c
+    ../../examples/common/Line.c
     ../../examples/common/Number.c
     ../../examples/common/Words.c
 )
 target_include_directories(test_Command PRIVATE ../../examples/common)
 add_test(NAME test_Command COMMAND test_Command)
-add_executable(test_Store tests/test_Store.c src/Store.c src/Loan.c)
+add_executable(
+    test_Store
+    tests/test_Store.c
+    src/List.c
+    src/Loan.c
+    src/Store.c
+    ../../examples/common/Line.c
+)
 target_include_directories(test_Store PRIVATE ../../examples/common)
 add_test(NAME test_Store COMMAND test_Store)
