@@ -1,19 +1,7 @@
 #include "Number.h"
 
 #include <limits.h>
-#include <stdio.h>
 #include <stdlib.h>
-
-bool isNumber(const char text[])
-{
-    // ask for a number and one character more
-    int number = 0;
-    char extra = '\0';
-    const int count = sscanf(text, "%d %c", &number, &extra);
-
-    // only the number was there
-    return count == 1;
-}
 
 bool readNumber(const char *text, int *number)
 {
