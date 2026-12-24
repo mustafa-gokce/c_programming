@@ -22,6 +22,9 @@
 // the word export and a file name
 #define EXPORT_COUNT 2
 
+// the word import and a file name
+#define IMPORT_COUNT 2
+
 // one more, to notice a line that is too long
 #define WORD_LIMIT 5
 
@@ -148,6 +151,23 @@ static void runExport(const struct LoanList *list, char *words[], const int coun
     }
 }
 
+/*
+ * Import the loans from the binary file that the words name.
+ */
+static void runImport(struct LoanList *list, char *words[], const int count)
+{
+    // the second word is the file name
+    if (count != IMPORT_COUNT) {
+        fprintf(stderr, "Use: import FILE\n");
+        return;
+    }
+
+    // one message for each failure
+    if (!loadBytes(list, words[1])) {
+        fprintf(stderr, "Cannot read this file.\n");
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // split the line into words
@@ -181,6 +201,12 @@ void runCommand(struct LoanList *list, char *line)
     // export writes a binary file
     if (count > 0 && strcmp(words[0], "export") == 0) {
         runExport(list, words, count);
+        return;
+    }
+
+    // import reads a binary file
+    if (count > 0 && strcmp(words[0], "import") == 0) {
+        runImport(list, words, count);
         return;
     }
 
