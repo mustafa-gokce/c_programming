@@ -1,6 +1,7 @@
 #include "../include/List.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 #define FIRST_CAPACITY 2
 
@@ -46,6 +47,32 @@ bool removeLoan(struct LoanList *list, const int index)
     }
     --list->count;
     return true;
+}
+
+/*
+ * Compare two loans for qsort: by day, then by name.
+ */
+static int compareLoans(const void *first, const void *second)
+{
+    const struct Loan *firstLoan = first;
+    const struct Loan *secondLoan = second;
+
+    // days are small: the difference fits an int
+    if (firstLoan->day != secondLoan->day) {
+        return firstLoan->day - secondLoan->day;
+    }
+
+    // on the same day the name decides
+    return strcmp(firstLoan->name, secondLoan->name);
+}
+
+void sortLoans(struct LoanList *list)
+{
+    // an empty list may have no array
+    if (list->count > 0) {
+        const size_t count = (size_t) list->count;
+        qsort(list->loans, count, sizeof(*list->loans), compareLoans);
+    }
 }
 
 void freeLoans(struct LoanList *list)

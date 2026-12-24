@@ -26,6 +26,11 @@ bool addLoan(struct LoanList *list, const struct Loan *loan);
 bool removeLoan(struct LoanList *list, int index);
 
 /*
+ * Sort the loans by day, and by name on the same day.
+ */
+void sortLoans(struct LoanList *list);
+
+/*
  * Free the array and empty the list.
  */
 void freeLoans(struct LoanList *list);
