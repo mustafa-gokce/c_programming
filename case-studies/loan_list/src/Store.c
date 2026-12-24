@@ -6,6 +6,9 @@
 
 #define VALUE_COUNT 3 // name, thing and day
 
+#define SIGNATURE "LOA1"                       // first bytes of a binary file, loans in format 1
+#define SIGNATURE_SIZE (sizeof(SIGNATURE) - 1) // bytes of the signature without its '\0'
+
 /*
  * Add the loan of each line of the file to the list.
  * The first failure ends the reading.
@@ -75,6 +78,36 @@ bool saveText(const struct LoanList *list, const char *path)
     }
 
     // expose whether every line is in the file
+    return written;
+}
+
+bool saveBytes(const struct LoanList *list, const char *path)
+{
+    // file must open, "wb" writes the bytes unchanged
+    FILE *file = fopen(path, "wb");
+    if (file == NULL) {
+        return false;
+    }
+
+    // write the signature, then the count
+    const bool signatureWritten = fwrite(SIGNATURE, SIGNATURE_SIZE, 1, file) == 1;
+    const bool countWritten = fwrite(&list->count, sizeof(list->count), 1, file) == 1;
+    bool written = signatureWritten && countWritten;
+
+    // write the loans, an empty list may have no array
+    if (list->count > 0) {
+        const size_t count = (size_t) list->count;
+        if (fwrite(list->loans, sizeof(*list->loans), count, file) != count) {
+            written = false;
+        }
+    }
+
+    // file must close, a full disk may show only now
+    if (fclose(file) != 0) {
+        written = false;
+    }
+
+    // expose whether every loan is in the file
     return written;
 }
 
