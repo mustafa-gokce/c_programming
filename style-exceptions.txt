@@ -26,4 +26,7 @@ lectures/127_void_pointers/test_Exchange.c C-607 swapBytes writes over whole str
 lectures/128_qsort/Compare.h C-607 qsort writes over whole structs, which GCC does not see
 lectures/135_bit_flags/test_Flags.c C-613 the test shows what && and || make of two numbers
 lectures/139_macro_pitfalls/ C-902 the lecture shows the mistakes of macros with a parameter
+lectures/140_ifdef/ C-902 LOG needs a macro, it takes the file and line of its caller
+lectures/140_ifdef/ C-208 the lecture shows #ifdef, which learners read in other code
+lectures/140_ifdef/Log.h C-311 the lecture shows a header that changes with DEBUG
 case-studies/loan_list/src/Command.c C-905 this source is the terminal of the program
