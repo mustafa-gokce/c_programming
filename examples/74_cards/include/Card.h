@@ -14,7 +14,7 @@ struct Card
 
 /*
  * Read a card from a line with the form question;answer.
- * The answer is false when the line is not a card.
+ * The result is false when the line is not a card.
  */
 bool parseCard(const char *line, struct Card *card);
 
