@@ -40,6 +40,12 @@ int main(void)
             break;
         }
         printf("%s\n", play(&game, line));
+
+        // the lamp room: the player wins
+        if (game.place == &rooms[ROOM_LAMP]) {
+            printf("You switch on the lamp. You win!\n");
+            break;
+        }
     }
     return 0;
 }
