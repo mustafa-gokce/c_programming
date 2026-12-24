@@ -2,8 +2,13 @@
 
 #include <stdio.h>
 
+#include "Line.h"
+
 // name, thing and day
 #define VALUE_COUNT 3
+
+// room for 63 characters and '\0'
+#define LINE_SIZE 64
 
 bool saveText(const struct LoanList *list, const char *path)
 {
@@ -46,4 +51,61 @@ bool readLoan(const char *line, struct Loan *loan)
 
     // the same rules as for the user
     return makeLoan(loan, name, thing, day);
+}
+
+/*
+ * Add the loan of each line of the file to the list.
+ * The first failure ends the reading.
+ */
+static int readLoans(FILE *file, struct LoanList *list)
+{
+    // read the first line
+    char line[LINE_SIZE] = "";
+    int result = readLine(line, LINE_SIZE, file);
+
+    // the number counts the lines from 1
+    int number = 1;
+    while (result != LINE_END) {
+        // too long, or not a loan
+        struct Loan loan = {0};
+        if (result == LINE_TOO_LONG || !readLoan(line, &loan)) {
+            return number;
+        }
+        if (!addLoan(list, &loan)) {
+            return LOAD_NO_MEMORY;
+        }
+        ++number;
+        result = readLine(line, LINE_SIZE, file);
+    }
+
+    // a read error ends the loop too
+    if (ferror(file)) {
+        return LOAD_NO_FILE;
+    }
+    return LOAD_DONE;
+}
+
+int loadText(struct LoanList *list, const char *path)
+{
+    // nothing to free yet
+    FILE *file = fopen(path, "r");
+    if (file == NULL) {
+        return LOAD_NO_FILE;
+    }
+
+    // a second list: the old loans stay
+    struct LoanList loaded = {0};
+    const int result = readLoans(file, &loaded);
+    fclose(file);
+
+    // free the half-filled list
+    if (result != LOAD_DONE) {
+        freeLoans(&loaded);
+        return result;
+    }
+
+    // swap: the new list replaces the old one
+    freeLoans(list);
+    *list = loaded;
+    return LOAD_DONE;
 }
