@@ -25,6 +25,17 @@ ctest --output-on-failure
 A short session, the words behind `>` are typed:
 
 ```text
+> help
+add NAME THING DAY
+list
+sort
+back NUMBER
+save FILE
+load FILE
+export FILE
+import FILE
+help
+quit
 > add anna drill 12
 > add ben tent 3
 > sort
