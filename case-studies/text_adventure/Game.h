@@ -6,6 +6,15 @@
 #include "World.h"
 
 /*
+ * The result of one step.
+ */
+enum WalkType {
+    WALK_WALL = 0,   // no way in this direction
+    WALK_DONE = 1,   // the player is in the next room
+    WALK_LOCKED = 2, // the key is missing
+};
+
+/*
  * The state of the game.
  */
 struct Game
@@ -16,9 +25,9 @@ struct Game
 
 /*
  * Walk to the next room in this direction.
- * The result is false when there is no way, and the player stays.
+ * The player stays at a wall and at the locked door of the lamp room.
  */
-bool walk(struct Game *game, enum DirectionType way);
+enum WalkType walk(struct Game *game, enum DirectionType way);
 
 /*
  * Answer one line of the player: a direction, look or take key.
