@@ -56,6 +56,7 @@ add_library(${PROJECT_NAME}_lib
     include/Settings.h
     include/Loan.h src/Loan.c
     include/List.h src/List.c
+    include/Store.h src/Store.c
     include/Command.h src/Command.c
     ../../lectures/048_common/Line.h ../../lectures/048_common/Line.c
     ../../lectures/048_common/Number.h ../../lectures/048_common/Number.c
