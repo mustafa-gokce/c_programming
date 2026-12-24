@@ -43,11 +43,33 @@ static void runAdd(struct LoanList *list, char *words[], const int count)
     }
 }
 
+/*
+ * Print the loans, one row for each.
+ */
+static void printLoans(const struct LoanList *list)
+{
+    for (int index = 0; index < list->count; ++index) {
+        // the user counts from 1
+        const struct Loan *loan = &list->loans[index];
+        printf("%2d ", index + 1);
+
+        // - puts a text at the left of its column
+        printf("%-12s %-12s", loan->name, loan->thing);
+        printf(" day %3d\n", loan->day);
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // split the line into words
     char *words[WORD_LIMIT] = {NULL};
     const int count = splitWords(line, words, WORD_LIMIT);
+
+    // list is a command of one word
+    if (count == 1 && strcmp(words[0], "list") == 0) {
+        printLoans(list);
+        return;
+    }
 
     // the first word names the command
     if (count == 0 || strcmp(words[0], "add") != 0) {
