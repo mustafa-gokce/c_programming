@@ -100,6 +100,47 @@ static void testSaveEmpty(void)
     CHECK_TRUE(saveBytes(&empty, "empty.bin"));
 }
 
+/*
+ * Write a binary file that has only a signature and a count.
+ */
+static void writeStart(const char *path, const char *signature, const int count)
+{
+    FILE *file = fopen(path, "wb");
+    if (file == NULL) {
+        CHECK_TRUE(file != NULL);
+        return;
+    }
+    CHECK_INT(1, (int) fwrite(signature, 4, 1, file));
+    CHECK_INT(1, (int) fwrite(&count, sizeof(count), 1, file));
+    fclose(file);
+}
+
+/*
+ * Only a binary file that can be loaded replaces the list.
+ */
+static void testLoadBytes(void)
+{
+    // export one loan, and load it
+    struct Loan loans[] = {{"eva", "saw", 30}};
+    const struct LoanList saved = {loans, 1, 1};
+    struct LoanList list = {0};
+    CHECK_TRUE(saveBytes(&saved, "one.bin"));
+    CHECK_TRUE(loadBytes(&list, "one.bin"));
+
+    // wrong signature, too short, a count below 0
+    writeStart("other.bin", "LOA2", 0);
+    writeStart("short.bin", "LOA1", 2000000000);
+    writeStart("minus.bin", "LOA1", -1);
+    CHECK_TRUE(!loadBytes(&list, "other.bin"));
+    CHECK_TRUE(!loadBytes(&list, "short.bin"));
+    CHECK_TRUE(!loadBytes(&list, "minus.bin"));
+
+    // the loan of the good file is still there
+    CHECK_INT(1, list.count);
+    CHECK_TEXT("eva", list.loans[0].name);
+    freeLoans(&list);
+}
+
 int main(void)
 {
     // run the tests
@@ -109,6 +150,7 @@ int main(void)
     testLoadText();
     testSaveBytes();
     testSaveEmpty();
+    testLoadBytes();
 
     // the counts and the exit code
     return testResult();
