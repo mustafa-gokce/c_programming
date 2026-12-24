@@ -16,6 +16,9 @@
 // the word save and a file name
 #define SAVE_COUNT 2
 
+// the word load and a file name
+#define LOAD_COUNT 2
+
 // one more, to notice a line that is too long
 #define WORD_LIMIT 5
 
@@ -101,6 +104,30 @@ static void runSave(const struct LoanList *list, char *words[], const int count)
     }
 }
 
+/*
+ * Load the loans from the file that the words name.
+ */
+static void runLoad(struct LoanList *list, char *words[], const int count)
+{
+    // the second word is the file name
+    if (count != LOAD_COUNT) {
+        fprintf(stderr, "Use: load FILE\n");
+        return;
+    }
+
+    // after LOAD_DONE nothing is printed
+    const int result = loadText(list, words[1]);
+    if (result == LOAD_NO_FILE) {
+        fprintf(stderr, "Cannot read the file.\n");
+    }
+    if (result == LOAD_NO_MEMORY) {
+        fprintf(stderr, "Not enough memory.\n");
+    }
+    if (result > 0) {
+        fprintf(stderr, "Line %d is wrong.\n", result);
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // split the line into words
@@ -122,6 +149,12 @@ void runCommand(struct LoanList *list, char *line)
     // save writes the loans into a file
     if (count > 0 && strcmp(words[0], "save") == 0) {
         runSave(list, words, count);
+        return;
+    }
+
+    // load reads the loans from a file
+    if (count > 0 && strcmp(words[0], "load") == 0) {
+        runLoad(list, words, count);
         return;
     }
 
