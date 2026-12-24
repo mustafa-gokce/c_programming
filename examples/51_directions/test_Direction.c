@@ -25,12 +25,24 @@ static void testInvalidNumber(void)
     CHECK_TEXT("unknown", getDirectionName(7));
 }
 
+/*
+ * Each direction has its opposite on the other side.
+ */
+static void testOppositeDirection(void)
+{
+    CHECK_INT(DIRECTION_SOUTH, getOppositeDirection(DIRECTION_NORTH));
+    CHECK_INT(DIRECTION_WEST, getOppositeDirection(DIRECTION_EAST));
+    CHECK_INT(DIRECTION_NORTH, getOppositeDirection(DIRECTION_SOUTH));
+    CHECK_INT(DIRECTION_EAST, getOppositeDirection(DIRECTION_WEST));
+}
+
 int main(void)
 {
     // run the tests
     testFirstName();
     testLastName();
     testInvalidNumber();
+    testOppositeDirection();
 
     // the counts and the exit code
     return testResult();
