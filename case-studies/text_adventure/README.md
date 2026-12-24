@@ -13,6 +13,8 @@ cmake --build build
 
 ```sh
 ./build/lighthouse
+cd build
+ctest --output-on-failure
 ```
 
 ## Output
@@ -21,4 +23,10 @@ cmake --build build
 You are on the beach.
 You are in the hall.
 You are in the kitchen.
+```
+
+The tests end with this line:
+
+```text
+100% tests passed out of 1
 ```
