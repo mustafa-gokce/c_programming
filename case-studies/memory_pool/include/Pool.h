@@ -7,6 +7,15 @@
 struct Pool;
 
 /*
+ * What giveBlock found out.
+ */
+enum GiveType {
+    GIVE_DONE = 0,    // the block is free again
+    GIVE_FOREIGN = 1, // not the start of a block of this pool
+    GIVE_TWICE = 2,   // the block is free already
+};
+
+/*
  * Create a pool of count blocks, each with room for size bytes.
  * Both numbers are at least 1.
  * Without memory the result is NULL.
@@ -29,7 +38,9 @@ void *takeBlock(struct Pool *pool);
 
 /*
  * Give a block of this pool back.
+ * The result says whether it worked.
+ * A wrong address changes nothing.
  */
-void giveBlock(struct Pool *pool, void *block);
+enum GiveType giveBlock(struct Pool *pool, void *block);
 
 #endif // POOL_POOL_H
