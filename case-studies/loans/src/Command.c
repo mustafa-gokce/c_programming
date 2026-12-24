@@ -29,7 +29,7 @@
 #define WORD_LIMIT 5
 
 // the elements of the table of commands
-#define COMMAND_COUNT 8
+#define COMMAND_COUNT 9
 
 struct Command
 {
@@ -200,6 +200,11 @@ static void runImport(struct LoanList *list, char *words[], const int count)
     }
 }
 
+/*
+ * Print the usage of each command.
+ */
+static void runHelp(struct LoanList *list, char *words[], int count);
+
 // one element for each command
 static const struct Command commands[COMMAND_COUNT] = {
     {"add", runAdd, "add NAME THING DAY"},
@@ -210,7 +215,27 @@ static const struct Command commands[COMMAND_COUNT] = {
     {"load", runLoad, "load FILE"},
     {"export", runExport, "export FILE"},
     {"import", runImport, "import FILE"},
+    {"help", runHelp, "help"},
 };
+
+static void runHelp(struct LoanList *list, char *words[], const int count)
+{
+    // help needs no list and no words
+    (void) list;
+    (void) words;
+    if (count != 1) {
+        fprintf(stderr, "Use: help\n");
+        return;
+    }
+
+    // one row for each element of the table
+    for (int index = 0; index < COMMAND_COUNT; ++index) {
+        printf("%s\n", commands[index].usage);
+    }
+
+    // main handles quit, so it is not in the table
+    printf("quit\n");
+}
 
 void runCommand(struct LoanList *list, char *line)
 {
