@@ -23,5 +23,5 @@ first is block 0
 second is block 1
 third is block 0
 a job has 16 bytes
-a block has 24 bytes
+a block has 16 bytes
 ```
