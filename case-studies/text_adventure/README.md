@@ -1,6 +1,7 @@
 # Text adventure
 
 A small text adventure for the terminal: rooms are structs, and the ways are pointers.
+`quit` ends the game.
 
 ## Build
 
@@ -19,10 +20,17 @@ ctest --output-on-failure
 
 ## Output
 
+A short game, the words behind `Command:` are typed:
+
 ```text
 You are on the beach.
+Command: north
 You are in the hall.
+Command: east
 You are in the kitchen.
+Command: jump
+I do not know this word.
+Command: quit
 ```
 
 The tests end with this line:
