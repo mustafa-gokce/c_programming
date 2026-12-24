@@ -1,6 +1,7 @@
 #include "../include/Store.h"
 
 #include <stdio.h>
+#include <string.h>
 
 #include "Line.h"
 
@@ -52,6 +53,61 @@ static enum LoadType readLines(FILE *file, struct LoanList *list, int *wrongLine
 
     // every line was read
     return LOAD_DONE;
+}
+
+/*
+ * Read the first bytes of a file, and get whether they are the signature.
+ */
+static bool readSignature(FILE *file)
+{
+    // file must have enough bytes
+    char signature[SIGNATURE_SIZE] = "";
+    if (fread(signature, SIGNATURE_SIZE, 1, file) != 1) {
+        return false;
+    }
+
+    // expose whether the bytes are the same
+    return memcmp(signature, SIGNATURE, SIGNATURE_SIZE) == 0;
+}
+
+/*
+ * Add the loans of a binary file to the list.
+ * The first failure ends the reading.
+ */
+static bool readLoans(FILE *file, struct LoanList *list)
+{
+    // file must start with the signature
+    if (!readSignature(file)) {
+        return false;
+    }
+
+    // number of loans must follow
+    int count = 0;
+    if (fread(&count, sizeof(count), 1, file) != 1) {
+        return false;
+    }
+
+    // number of loans must not be negative
+    if (count < 0) {
+        return false;
+    }
+
+    // read the loans one by one, because count may be wrong
+    for (int index = 0; index < count; ++index) {
+        // loan must be complete
+        struct Loan loan = {0};
+        if (fread(&loan, sizeof(loan), 1, file) != 1) {
+            return false;
+        }
+
+        // list must have memory for the loan
+        if (!addLoan(list, &loan)) {
+            return false;
+        }
+    }
+
+    // every loan was read
+    return true;
 }
 
 bool saveText(const struct LoanList *list, const char *path)
@@ -152,4 +208,29 @@ enum LoadType loadText(struct LoanList *list, const char *path, int *wrongLine)
 
     // the list has the loans of the file
     return LOAD_DONE;
+}
+
+bool loadBytes(struct LoanList *list, const char *path)
+{
+    // file must open, "rb" reads the bytes unchanged
+    FILE *file = fopen(path, "rb");
+    if (file == NULL) {
+        return false;
+    }
+
+    // every loan must be good, they go into a second list, so the old loans stay
+    struct LoanList loaded = {0};
+    const bool complete = readLoans(file, &loaded);
+    fclose(file);
+    if (!complete) {
+        freeLoans(&loaded);
+        return false;
+    }
+
+    // replace the old list
+    freeLoans(list);
+    *list = loaded;
+
+    // the list has the loans of the file
+    return true;
 }

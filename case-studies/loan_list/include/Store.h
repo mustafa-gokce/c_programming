@@ -40,4 +40,11 @@ bool readLoan(const char *line, struct Loan *loan);
  */
 enum LoadType loadText(struct LoanList *list, const char *path, int *wrongLine);
 
+/*
+ * Load a binary file in place of the loans of the list.
+ * The result is false when the file cannot be loaded.
+ * Only true changes the list.
+ */
+bool loadBytes(struct LoanList *list, const char *path);
+
 #endif // LOANS_STORE_H
