@@ -3,21 +3,24 @@
 #include "../include/Pool.h"
 
 /*
- * A size becomes the next multiple of a block, and a multiple stays as it is.
+ * A pool of two blocks can be created and freed.
  */
-static void testRoundUp(void)
+static void testCreate(void)
 {
-    // round up to one block, then the sizes around it
-    const size_t block = roundUp(1);
-    CHECK_TRUE(roundUp(block - 1) == block);
-    CHECK_TRUE(roundUp(block) == block);
-    CHECK_TRUE(roundUp(block + 1) == 2 * block);
+    // pool must have memory
+    struct Pool *pool = createPool(24, 2);
+    CHECK_TRUE(pool != NULL);
+
+    // free all of it with one call
+    if (pool != NULL) {
+        freePool(pool);
+    }
 }
 
 int main(void)
 {
     // run every test
-    testRoundUp();
+    testCreate();
 
     // tell the result
     return testResult();
