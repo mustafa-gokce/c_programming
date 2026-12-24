@@ -12,7 +12,7 @@
 int main(void)
 {
     // the player starts on the beach
-    struct Game game = {&rooms[ROOM_BEACH]};
+    struct Game game = {&rooms[ROOM_BEACH], false};
     printf("%s\n", play(&game, "look"));
 
     // one answer for each line
