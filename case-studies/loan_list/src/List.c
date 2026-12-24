@@ -1,12 +1,31 @@
 #include "../include/List.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 #define FIRST_CAPACITY 2 // room of a new list
 
 #if !defined(LIST_TEST_REALLOC)
 #define LIST_TEST_REALLOC realloc // a test can put its own function here
 #endif
+
+/*
+ * Compare two loans for qsort: by day, then by name.
+ */
+static int compareLoans(const void *first, const void *second)
+{
+    // the two elements are loans
+    const struct Loan *firstLoan = first;
+    const struct Loan *secondLoan = second;
+
+    // the earlier day comes first, the difference of two days fits an int
+    if (firstLoan->day != secondLoan->day) {
+        return firstLoan->day - secondLoan->day;
+    }
+
+    // on the same day the name decides
+    return strcmp(firstLoan->name, secondLoan->name);
+}
 
 bool addLoan(struct LoanList *list, const struct Loan *loan)
 {
@@ -52,6 +71,18 @@ bool removeLoan(struct LoanList *list, const int index)
 
     // the loan is gone
     return true;
+}
+
+void sortLoans(struct LoanList *list)
+{
+    // list must have a loan, an empty one may have no array
+    if (list->count == 0) {
+        return;
+    }
+
+    // sort the loans in their array
+    const size_t count = (size_t) list->count;
+    qsort(list->loans, count, sizeof(*list->loans), compareLoans);
 }
 
 void freeLoans(struct LoanList *list)
