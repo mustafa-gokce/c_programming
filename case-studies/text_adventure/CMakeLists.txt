@@ -58,6 +58,8 @@ add_library(${PROJECT_NAME}_lib
     include/Game.h src/Game.c
     include/Save.h src/Save.c
     ../../lectures/048_common/Line.h ../../lectures/048_common/Line.c
+    ../../lectures/048_common/Number.h ../../lectures/048_common/Number.c
+    ../../lectures/048_common/Words.h ../../lectures/048_common/Words.c
 )
 target_include_directories(${PROJECT_NAME}_lib PRIVATE ../../lectures/048_common)
 
