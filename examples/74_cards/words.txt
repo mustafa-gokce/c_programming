@@ -1,0 +1,3 @@
+water;agua
+bread;pan
+house;casa
