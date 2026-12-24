@@ -28,6 +28,10 @@ bool makeLoan(struct Loan *loan, const char *name, const char *thing, const int 
         return false;
     }
 
+    // export writes all bytes: zero them
+    const struct Loan empty = {0};
+    *loan = empty;
+
     // fill the loan
     snprintf(loan->name, TEXT_SIZE, "%s", name);
     snprintf(loan->thing, TEXT_SIZE, "%s", thing);
