@@ -82,12 +82,29 @@ static void testFreeLoans(void)
     CHECK_INT(list.capacity, 0);
 }
 
+/*
+ * The day decides the order, and the name on the same day.
+ */
+static void testSortLoans(void)
+{
+    // two loans of day 12, their names out of order
+    struct Loan loans[] = {{"anna", "saw", 30}, {"eva", "tent", 12}, {"ben", "drill", 12}};
+    struct LoanList list = {loans, 3, 3};
+    sortLoans(&list);
+
+    // day 12 must come first, and ben before eva
+    CHECK_TEXT(list.loans[0].name, "ben");
+    CHECK_TEXT(list.loans[1].name, "eva");
+    CHECK_TEXT(list.loans[2].name, "anna");
+}
+
 int main(void)
 {
     // run every test
     testFirstLoan();
     testListGrows();
     testRemoveLoan();
+    testSortLoans();
     testFreeLoans();
 
     // tell the result
