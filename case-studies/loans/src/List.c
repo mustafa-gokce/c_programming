@@ -1,0 +1,37 @@
+#include "../include/List.h"
+
+#include <stdlib.h>
+
+#define FIRST_CAPACITY 2
+
+bool addLoan(struct LoanList *list, const struct Loan *loan)
+{
+    // a full list needs more room
+    if (list->count == list->capacity) {
+        int capacity = FIRST_CAPACITY;
+        if (list->capacity > 0) {
+            capacity = 2 * list->capacity;
+        }
+
+        // NULL must not replace the old address
+        struct Loan *loans = realloc(list->loans, capacity * sizeof(*loans));
+        if (loans == NULL) {
+            return false;
+        }
+        list->loans = loans;
+        list->capacity = capacity;
+    }
+
+    // copy the loan into the first free element
+    list->loans[list->count] = *loan;
+    ++list->count;
+    return true;
+}
+
+void freeLoans(struct LoanList *list)
+{
+    free(list->loans);
+    list->loans = NULL;
+    list->count = 0;
+    list->capacity = 0;
+}
