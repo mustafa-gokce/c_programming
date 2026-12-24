@@ -19,6 +19,9 @@
 // the word load and a file name
 #define LOAD_COUNT 2
 
+// the word export and a file name
+#define EXPORT_COUNT 2
+
 // one more, to notice a line that is too long
 #define WORD_LIMIT 5
 
@@ -128,6 +131,23 @@ static void runLoad(struct LoanList *list, char *words[], const int count)
     }
 }
 
+/*
+ * Export the loans as bytes into the file that the words name.
+ */
+static void runExport(const struct LoanList *list, char *words[], const int count)
+{
+    // the second word is the file name
+    if (count != EXPORT_COUNT) {
+        fprintf(stderr, "Use: export FILE\n");
+        return;
+    }
+
+    // the same message as for save
+    if (!saveBytes(list, words[1])) {
+        fprintf(stderr, "Cannot write the file.\n");
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // split the line into words
@@ -155,6 +175,12 @@ void runCommand(struct LoanList *list, char *line)
     // load reads the loans from a file
     if (count > 0 && strcmp(words[0], "load") == 0) {
         runLoad(list, words, count);
+        return;
+    }
+
+    // export writes a binary file
+    if (count > 0 && strcmp(words[0], "export") == 0) {
+        runExport(list, words, count);
         return;
     }
 
