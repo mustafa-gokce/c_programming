@@ -14,6 +14,7 @@ bool saveGame(const struct Game *game, const char *path);
 /*
  * Read the room and the key from the file at path into the game.
  * The answer is false when no line of two numbers can be read.
+ * It is false, too, when the numbers make no possible game.
  * Then the game is not changed.
  */
 bool loadGame(struct Game *game, const char *path);

@@ -63,7 +63,17 @@ bool loadGame(struct Game *game, const char *path)
         return false;
     }
 
-    // the format is right: change the game
+    // no such room, or no such answer
+    if (room < 0 || room >= ROOM_COUNT || key < 0 || key > 1) {
+        return false;
+    }
+
+    // the lamp room needs the key
+    if (room == ROOM_LAMP && key == 0) {
+        return false;
+    }
+
+    // the values are right: change the game
     game->place = &rooms[room];
     game->hasKey = key != 0;
     return true;
