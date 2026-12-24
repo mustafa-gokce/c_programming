@@ -27,6 +27,9 @@ A short session, the words behind `>` are typed:
 > list
  1 anna         drill        day  12
  2 ben          tent         day   3
+> back 1
+> list
+ 1 ben          tent         day   3
 > quit
 ```
 
