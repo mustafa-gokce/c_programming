@@ -4,6 +4,10 @@
 
 #define FIRST_CAPACITY 2 // room of a new list
 
+#if !defined(LIST_TEST_REALLOC)
+#define LIST_TEST_REALLOC realloc // a test can put its own function here
+#endif
+
 bool addLoan(struct LoanList *list, const struct Loan *loan)
 {
     // a full list needs more room
@@ -15,7 +19,7 @@ bool addLoan(struct LoanList *list, const struct Loan *loan)
         }
 
         // new memory must be there, NULL must not replace the old address
-        struct Loan *loans = realloc(list->loans, capacity * sizeof(*loans));
+        struct Loan *loans = LIST_TEST_REALLOC(list->loans, capacity * sizeof(*loans));
         if (loans == NULL) {
             return false;
         }
