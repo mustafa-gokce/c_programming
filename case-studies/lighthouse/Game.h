@@ -5,6 +5,11 @@
 
 #include "World.h"
 
+// one bit for each item
+#define ITEM_KEY 0x01
+#define ITEM_SHELL 0x02
+#define ITEM_ALL (ITEM_KEY | ITEM_SHELL)
+
 enum WalkType {
     WALK_DONE = 0,
     WALK_WALL,
@@ -14,7 +19,7 @@ enum WalkType {
 struct Game
 {
     const struct Room *place; // where the player is
-    bool hasKey;              // the player has the key
+    unsigned int items;       // a bit for each item taken
 };
 
 /*
@@ -24,7 +29,7 @@ struct Game
 enum WalkType walk(struct Game *game, enum DirectionType way);
 
 /*
- * Answer one line of the player: a direction, look or take key.
+ * Answer one line of the player: a direction, look, take key or take shell.
  * It prints nothing, so that a test can check the answer.
  */
 const char *play(struct Game *game, const char *line);

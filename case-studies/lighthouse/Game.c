@@ -4,38 +4,47 @@
 #include <string.h>
 
 /*
- * Check whether the player is in the kitchen and the key is still there.
+ * Check whether the player is in the room of an item and the item is still there.
  */
-static bool isKeyHere(const struct Game *game)
+static bool isItemHere(const struct Game *game, const enum RoomType room, const unsigned int item)
 {
-    return game->place == &rooms[ROOM_KITCHEN] && !game->hasKey;
+    return game->place == &rooms[room] && (game->items & item) == 0;
 }
 
 /*
- * Get the description of the room, with the key if it is here.
+ * Get the description of the room, with the item that is here.
  */
 static const char *look(const struct Game *game)
 {
     // the kitchen while the key is there
-    if (isKeyHere(game)) {
+    if (isItemHere(game, ROOM_KITCHEN, ITEM_KEY)) {
         return "You are in the kitchen. There is a key.";
+    }
+
+    // the beach while the shell is there
+    if (isItemHere(game, ROOM_BEACH, ITEM_SHELL)) {
+        return "You are on the beach. There is a shell.";
     }
     return game->place->description;
 }
 
 /*
- * Take the key if it is here, and get the answer.
+ * Take the item of this room if it is here, and get the answer.
  */
-static const char *takeKey(struct Game *game)
+static const char *takeItem(struct Game *game,
+                            const enum RoomType room,
+                            const unsigned int item,
+                            const char *success,
+                            const char *failure)
 {
     // wrong room, or taken already
-    if (!isKeyHere(game)) {
-        return "There is no key here.";
+    if (!isItemHere(game, room, item)) {
+        return failure;
     }
 
-    // now the player has it
-    game->hasKey = true;
-    return "You take the key.";
+    // set the bit of the item
+    game->items |= item;
+    return success;
 }
 
 /*
@@ -69,7 +78,7 @@ enum WalkType walk(struct Game *game, const enum DirectionType way)
     }
 
     // the lamp room needs the key
-    if (next == &rooms[ROOM_LAMP] && !game->hasKey) {
+    if (next == &rooms[ROOM_LAMP] && (game->items & ITEM_KEY) == 0) {
         return WALK_LOCKED;
     }
 
@@ -102,7 +111,16 @@ const char *play(struct Game *game, const char *line)
 
     // pick up the key
     if (strcmp(line, "take key") == 0) {
-        return takeKey(game);
+        return takeItem(game, ROOM_KITCHEN, ITEM_KEY, "You take the key.", "There is no key here.");
+    }
+
+    // pick up the shell
+    if (strcmp(line, "take shell") == 0) {
+        return takeItem(game,
+                        ROOM_BEACH,
+                        ITEM_SHELL,
+                        "You take the shell.",
+                        "There is no shell here.");
     }
     return "I do not know this word.";
 }

@@ -6,7 +6,7 @@
  */
 static void testOpenWay(void)
 {
-    struct Game game = {&rooms[ROOM_BEACH], false};
+    struct Game game = {&rooms[ROOM_BEACH], 0};
     CHECK_INT(WALK_DONE, walk(&game, DIRECTION_NORTH));
     CHECK_TRUE(game.place == &rooms[ROOM_HALL]);
 }
@@ -16,7 +16,7 @@ static void testOpenWay(void)
  */
 static void testNoWay(void)
 {
-    struct Game game = {&rooms[ROOM_BEACH], false};
+    struct Game game = {&rooms[ROOM_BEACH], 0};
     CHECK_INT(WALK_WALL, walk(&game, DIRECTION_WEST));
     CHECK_TRUE(game.place == &rooms[ROOM_BEACH]);
 }
@@ -26,7 +26,7 @@ static void testNoWay(void)
  */
 static void testDirectionWord(void)
 {
-    struct Game game = {&rooms[ROOM_BEACH], false};
+    struct Game game = {&rooms[ROOM_BEACH], 0};
     CHECK_TEXT("You are in the hall.", play(&game, "north"));
 }
 
@@ -35,7 +35,7 @@ static void testDirectionWord(void)
  */
 static void testNoWayAnswer(void)
 {
-    struct Game game = {&rooms[ROOM_BEACH], false};
+    struct Game game = {&rooms[ROOM_BEACH], 0};
     CHECK_TEXT("There is no way.", play(&game, "west"));
 }
 
@@ -44,7 +44,7 @@ static void testNoWayAnswer(void)
  */
 static void testLook(void)
 {
-    struct Game game = {&rooms[ROOM_BEACH], false};
+    struct Game game = {&rooms[ROOM_BEACH], ITEM_SHELL};
     CHECK_TEXT("You are on the beach.", play(&game, "look"));
 }
 
@@ -53,7 +53,7 @@ static void testLook(void)
  */
 static void testUnknownWord(void)
 {
-    struct Game game = {&rooms[ROOM_BEACH], false};
+    struct Game game = {&rooms[ROOM_BEACH], 0};
     CHECK_TEXT("I do not know this word.", play(&game, "jump"));
     CHECK_TEXT("I do not know this word.", play(&game, ""));
 }
@@ -63,7 +63,7 @@ static void testUnknownWord(void)
  */
 static void testTakeKeyOnce(void)
 {
-    struct Game game = {&rooms[ROOM_KITCHEN], false};
+    struct Game game = {&rooms[ROOM_KITCHEN], 0};
     CHECK_TEXT("You take the key.", play(&game, "take key"));
     CHECK_TEXT("There is no key here.", play(&game, "take key"));
 }
@@ -73,7 +73,7 @@ static void testTakeKeyOnce(void)
  */
 static void testNoKeyOnBeach(void)
 {
-    struct Game game = {&rooms[ROOM_BEACH], false};
+    struct Game game = {&rooms[ROOM_BEACH], 0};
     CHECK_TEXT("There is no key here.", play(&game, "take key"));
 }
 
@@ -82,7 +82,7 @@ static void testNoKeyOnBeach(void)
  */
 static void testLookAtKey(void)
 {
-    struct Game game = {&rooms[ROOM_KITCHEN], false};
+    struct Game game = {&rooms[ROOM_KITCHEN], 0};
     CHECK_TEXT("You are in the kitchen. There is a key.", play(&game, "look"));
 }
 
@@ -91,7 +91,7 @@ static void testLookAtKey(void)
  */
 static void testLockedDoor(void)
 {
-    struct Game game = {&rooms[ROOM_HALL], false};
+    struct Game game = {&rooms[ROOM_HALL], 0};
     CHECK_TEXT("The door is locked.", play(&game, "north"));
     CHECK_TRUE(game.place == &rooms[ROOM_HALL]);
 }
@@ -101,8 +101,46 @@ static void testLockedDoor(void)
  */
 static void testKeyOpensDoor(void)
 {
-    struct Game game = {&rooms[ROOM_HALL], true};
+    struct Game game = {&rooms[ROOM_HALL], ITEM_KEY};
     CHECK_INT(WALK_DONE, walk(&game, DIRECTION_NORTH));
+}
+
+/*
+ * The word look names the shell on the beach.
+ */
+static void testLookAtShell(void)
+{
+    struct Game game = {&rooms[ROOM_BEACH], 0};
+    CHECK_TEXT("You are on the beach. There is a shell.", play(&game, "look"));
+}
+
+/*
+ * On the beach the player takes the shell only once.
+ */
+static void testTakeShellOnce(void)
+{
+    struct Game game = {&rooms[ROOM_BEACH], 0};
+    CHECK_TEXT("You take the shell.", play(&game, "take shell"));
+    CHECK_TEXT("There is no shell here.", play(&game, "take shell"));
+}
+
+/*
+ * Taking the key keeps the shell.
+ */
+static void testKeyKeepsShell(void)
+{
+    struct Game game = {&rooms[ROOM_KITCHEN], ITEM_SHELL};
+    play(&game, "take key");
+    CHECK_INT(ITEM_KEY | ITEM_SHELL, game.items);
+}
+
+/*
+ * The shell does not open the door of the lamp room.
+ */
+static void testShellOpensNoDoor(void)
+{
+    struct Game game = {&rooms[ROOM_HALL], ITEM_SHELL};
+    CHECK_INT(WALK_LOCKED, walk(&game, DIRECTION_NORTH));
 }
 
 int main(void)
@@ -119,6 +157,10 @@ int main(void)
     testLookAtKey();
     testLockedDoor();
     testKeyOpensDoor();
+    testLookAtShell();
+    testTakeShellOnce();
+    testKeyKeepsShell();
+    testShellOpensNoDoor();
 
     // the counts and the exit code
     return testResult();

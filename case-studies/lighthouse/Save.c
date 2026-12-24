@@ -11,7 +11,7 @@
 // room for the line of a save file
 #define SAVE_SIZE 32
 
-// the room and the key
+// the room and the items
 #define SAVE_COUNT 2
 
 bool saveGame(const struct Game *game, const char *path)
@@ -24,7 +24,7 @@ bool saveGame(const struct Game *game, const char *path)
 
     // the index, not the address
     const int room = (int) (game->place - rooms);
-    const int length = fprintf(file, "%d %d\n", room, game->hasKey);
+    const int length = fprintf(file, "%d %u\n", room, game->items);
 
     // a full disk may show only now
     if (fclose(file) != 0 || length < 0) {
@@ -58,23 +58,23 @@ bool loadGame(struct Game *game, const char *path)
 
     // both words must be numbers
     int room = 0;
-    int key = 0;
-    if (!readNumber(words[0], &room) || !readNumber(words[1], &key)) {
+    int items = 0;
+    if (!readNumber(words[0], &room) || !readNumber(words[1], &items)) {
         return false;
     }
 
-    // no such room, or no such answer
-    if (room < 0 || room >= ROOM_COUNT || key < 0 || key > 1) {
+    // no such room, or a bit without an item
+    if (room < 0 || room >= ROOM_COUNT || items < 0 || items > ITEM_ALL) {
         return false;
     }
 
     // the lamp room needs the key
-    if (room == ROOM_LAMP && key == 0) {
+    if (room == ROOM_LAMP && (items & ITEM_KEY) == 0) {
         return false;
     }
 
     // the values are right: change the game
     game->place = &rooms[room];
-    game->hasKey = key != 0;
+    game->items = items;
     return true;
 }
