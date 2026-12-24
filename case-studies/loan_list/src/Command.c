@@ -11,11 +11,13 @@
 #define BACK_COUNT 2               // the word back and a number
 #define SAVE_COUNT 2               // the word save and a file name
 #define LOAD_COUNT 2               // the word load and a file name
+#define EXPORT_COUNT 2             // the word export and a file name
 #define WORD_LIMIT (ADD_COUNT + 1) // one more, to notice a line that is too long
 
-#define UNKNOWN_MESSAGE "Unknown command.\n"  // answer to a line without a command
-#define BACK_MESSAGE "Use: back NUMBER\n"     // answer to a wrong line with back
-#define MEMORY_MESSAGE "Not enough memory.\n" // answer when no loan can be added
+#define UNKNOWN_MESSAGE "Unknown command.\n"     // answer to a line without a command
+#define BACK_MESSAGE "Use: back NUMBER\n"        // answer to a wrong line with back
+#define MEMORY_MESSAGE "Not enough memory.\n"    // answer when no loan can be added
+#define WRITE_MESSAGE "Cannot write the file.\n" // answer when saving fails
 
 /*
  * Add the loan that the words describe.
@@ -107,7 +109,7 @@ static void runSave(const struct LoanList *list, char *words[], const int count)
 
     // file must take the loans, its folder may be missing or the disk full
     if (!saveText(list, words[1])) {
-        fprintf(stderr, "Cannot write the file.\n");
+        fprintf(stderr, WRITE_MESSAGE);
     }
 }
 
@@ -143,6 +145,23 @@ static void runLoad(struct LoanList *list, char *words[], const int count)
     }
 }
 
+/*
+ * Export the loans as bytes into the file that the words name.
+ */
+static void runExport(const struct LoanList *list, char *words[], const int count)
+{
+    // line must have the name of a file
+    if (count != EXPORT_COUNT) {
+        fprintf(stderr, "Use: export FILE\n");
+        return;
+    }
+
+    // file must take the loans, with the same message as for save
+    if (!saveBytes(list, words[1])) {
+        fprintf(stderr, WRITE_MESSAGE);
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // line must have a word, splitWords cuts it into words
@@ -174,6 +193,12 @@ void runCommand(struct LoanList *list, char *line)
     // check the word load
     if (strcmp(words[0], "load") == 0) {
         runLoad(list, words, count);
+        return;
+    }
+
+    // check the word export
+    if (strcmp(words[0], "export") == 0) {
+        runExport(list, words, count);
         return;
     }
 
