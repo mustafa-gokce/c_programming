@@ -7,4 +7,4 @@ set(CMAKE_C_EXTENSIONS OFF)
 add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
 # program
-add_executable(pool main.c)
+add_executable(pool main.c src/Pool.c)
