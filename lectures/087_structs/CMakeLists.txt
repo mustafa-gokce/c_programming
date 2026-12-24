@@ -7,4 +7,16 @@ set(CMAKE_C_EXTENSIONS OFF)
 add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
 # program
-add_executable(main main.c)
+add_executable(main
+    main.c
+    Machine.h Machine.c
+)
+
+# tests
+enable_testing()
+add_executable(test_Machine
+    test_Machine.c
+    Machine.h Machine.c
+)
+target_include_directories(test_Machine PRIVATE ../048_common)
+add_test(NAME test_Machine COMMAND test_Machine)
