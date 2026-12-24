@@ -42,6 +42,22 @@ static void runAdd(struct LoanList *list, char *words[], const int count)
     }
 }
 
+/*
+ * Print the loans, one row for each.
+ */
+static void printLoans(const struct LoanList *list)
+{
+    for (int index = 0; index < list->count; ++index) {
+        // print the number of the loan, the user counts from 1
+        const struct Loan *loan = &list->loans[index];
+        printf("%2d ", index + 1);
+
+        // print the values, - puts a text at the left of its column
+        printf("%-12s %-12s", loan->name, loan->thing);
+        printf(" day %3d\n", loan->day);
+    }
+}
+
 void runCommand(struct LoanList *list, char *line)
 {
     // line must have a word, splitWords cuts it into words
@@ -49,6 +65,12 @@ void runCommand(struct LoanList *list, char *line)
     const int count = splitWords(line, words, WORD_LIMIT);
     if (count == 0) {
         fprintf(stderr, UNKNOWN_MESSAGE);
+        return;
+    }
+
+    // check the word list, it stands alone
+    if (count == 1 && strcmp(words[0], "list") == 0) {
+        printLoans(list);
         return;
     }
 
