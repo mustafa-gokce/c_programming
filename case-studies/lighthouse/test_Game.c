@@ -21,11 +21,52 @@ static void testNoWay(void)
     CHECK_TRUE(game.place == &rooms[ROOM_BEACH]);
 }
 
+/*
+ * The word of a direction moves the player and describes the room.
+ */
+static void testDirectionWord(void)
+{
+    struct Game game = {&rooms[ROOM_BEACH]};
+    CHECK_TEXT("You are in the hall.", play(&game, "north"));
+}
+
+/*
+ * A direction without a way gets its own answer.
+ */
+static void testNoWayAnswer(void)
+{
+    struct Game game = {&rooms[ROOM_BEACH]};
+    CHECK_TEXT("There is no way.", play(&game, "west"));
+}
+
+/*
+ * The word look describes the room of the player.
+ */
+static void testLook(void)
+{
+    struct Game game = {&rooms[ROOM_BEACH]};
+    CHECK_TEXT("You are on the beach.", play(&game, "look"));
+}
+
+/*
+ * An unknown word and an empty line are not understood.
+ */
+static void testUnknownWord(void)
+{
+    struct Game game = {&rooms[ROOM_BEACH]};
+    CHECK_TEXT("I do not know this word.", play(&game, "jump"));
+    CHECK_TEXT("I do not know this word.", play(&game, ""));
+}
+
 int main(void)
 {
     // run the tests
     testOpenWay();
     testNoWay();
+    testDirectionWord();
+    testNoWayAnswer();
+    testLook();
+    testUnknownWord();
 
     // the counts and the exit code
     return testResult();
