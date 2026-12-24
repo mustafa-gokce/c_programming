@@ -4,10 +4,14 @@
 
 #include "Game.h"
 #include "Line.h"
+#include "Save.h"
 #include "World.h"
 
 // room for 31 characters and '\0'
 #define LINE_SIZE 32
+
+// the saved game
+#define SAVE_FILE "game.sav"
 
 int main(void)
 {
@@ -39,6 +43,18 @@ int main(void)
         if (strcmp(line, "quit") == 0) {
             break;
         }
+
+        // the game goes into a file
+        if (strcmp(line, "save") == 0) {
+            if (!saveGame(&game, SAVE_FILE)) {
+                fprintf(stderr, "Cannot save the game.\n");
+                continue;
+            }
+            printf("Game saved.\n");
+            continue;
+        }
+
+        // any other line is for the game
         printf("%s\n", play(&game, line));
 
         // the lamp room: the player wins
