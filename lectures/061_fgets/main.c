@@ -18,7 +18,7 @@ int main(void)
     while (true) {
         // input must have another line
         printf("Name: ");
-        const int result = readLine(name, NAME_SIZE, stdin);
+        const enum LineType result = readLine(name, NAME_SIZE, stdin);
         if (result == LINE_END) {
             printf("\n");
             break;
