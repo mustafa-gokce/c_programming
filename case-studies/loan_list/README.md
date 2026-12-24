@@ -28,10 +28,10 @@ A short session, the words behind `>` are typed:
 > list
  1 anna         drill        day  12
  2 ben          tent         day   3
-> save loans.txt
+> export loans.bin
 > load damaged.txt
 Line 2 is wrong.
-> export loans.bin
+> import loans.bin
 > quit
 ```
 
