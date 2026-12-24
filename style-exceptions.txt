@@ -34,5 +34,6 @@ lectures/148_number_types/main.c C-806 the lecture compares short, long and unsi
 lectures/153_errno/main.c C-904 the lecture shows exit in a function that is not main
 lectures/156_short_forms/main.c C-401,C-603,C-609,C-612,C-613,C-615,C-618,C-701,C-702 the lecture shows the forms of other code beside those of the course
 lectures/157_goto_cleanup/ C-612 the lecture shows goto for the cleanup, as other code uses it
+lectures/159_code_reading/column.c all the lecture reads a program that is written in the style of others
 case-studies/loan_list/src/Command.c C-905 this source is the terminal of the program
 case-studies/memory_pool/src/Pool.c C-806 long double is a type of its own and the largest usual one
