@@ -11,3 +11,13 @@ add_executable(${PROJECT_NAME}
     main.c
     World.h World.c
 )
+
+# tests
+enable_testing()
+add_executable(test_Game
+    test_Game.c
+    World.h World.c
+    Game.h Game.c
+)
+target_include_directories(test_Game PRIVATE ../../lectures/048_common)
+add_test(NAME test_Game COMMAND test_Game)
