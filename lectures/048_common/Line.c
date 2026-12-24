@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-int readLine(char line[], const int size, FILE *file)
+enum LineType readLine(char line[], const int size, FILE *file)
 {
     // input must have another line
     if (fgets(line, size, file) == NULL) {
