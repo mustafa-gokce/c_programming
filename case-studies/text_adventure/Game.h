@@ -1,0 +1,22 @@
+#ifndef LIGHTHOUSE_GAME_H
+#define LIGHTHOUSE_GAME_H
+
+#include <stdbool.h>
+
+#include "World.h"
+
+/*
+ * The state of the game.
+ */
+struct Game
+{
+    const struct Room *place; // where the player is
+};
+
+/*
+ * Walk to the next room in this direction.
+ * The result is false when there is no way, and the player stays.
+ */
+bool walk(struct Game *game, enum DirectionType way);
+
+#endif // LIGHTHOUSE_GAME_H
