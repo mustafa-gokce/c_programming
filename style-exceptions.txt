@@ -10,4 +10,5 @@ examples/18_dice/ C-906 the throws differ from run to run, so the seed is the ti
 examples/24_clock/Day.h C-301 a value in a header shows what the guard is for
 examples/25_replace/ C-902 the lecture shows what a macro with a parameter is
 examples/26_week/too_far.c C-611 the 7 that becomes 10 stands in the loop
+examples/66_flags/test_Flags.c C-613 the test shows what && and || make of two numbers
 case-studies/loans/tests/test_NoMemory.c C-404 the realloc that fails passes the real answer on
