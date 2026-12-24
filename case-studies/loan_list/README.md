@@ -34,5 +34,5 @@ A short session, the words behind `>` are typed:
 The tests end with this line:
 
 ```text
-100% tests passed out of 4
+100% tests passed out of 5
 ```
