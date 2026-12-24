@@ -2,13 +2,16 @@
 #include "testing.h"
 
 /*
- * A whole number is accepted, also with a minus and with blanks around it.
+ * A whole number is accepted, also with a minus and with blanks in front of it.
  */
 static void testNumber(void)
 {
-    CHECK_INT(true, isNumber("12"));
-    CHECK_INT(true, isNumber("-1"));
-    CHECK_INT(true, isNumber(" 12 "));
+    int number = 0;
+    CHECK_INT(true, readNumber("12", &number));
+    CHECK_INT(12, number);
+    CHECK_INT(true, readNumber("-1", &number));
+    CHECK_INT(-1, number);
+    CHECK_INT(true, readNumber(" 12", &number));
 }
 
 /*
@@ -16,9 +19,11 @@ static void testNumber(void)
  */
 static void testMoreBehind(void)
 {
-    CHECK_INT(false, isNumber("12abc"));
-    CHECK_INT(false, isNumber("3.7"));
-    CHECK_INT(false, isNumber("12 13"));
+    int number = 0;
+    CHECK_INT(false, readNumber("12abc", &number));
+    CHECK_INT(false, readNumber("3.7", &number));
+    CHECK_INT(false, readNumber("12 13", &number));
+    CHECK_INT(false, readNumber("12 ", &number));
 }
 
 /*
@@ -26,8 +31,18 @@ static void testMoreBehind(void)
  */
 static void testNoNumber(void)
 {
-    CHECK_INT(false, isNumber("abc"));
-    CHECK_INT(false, isNumber(""));
+    int number = 0;
+    CHECK_INT(false, readNumber("abc", &number));
+    CHECK_INT(false, readNumber("", &number));
+}
+
+/*
+ * A number that is too large for an int is refused.
+ */
+static void testTooLarge(void)
+{
+    int number = 0;
+    CHECK_INT(false, readNumber("99999999999", &number));
 }
 
 int main(void)
@@ -36,6 +51,7 @@ int main(void)
     testNumber();
     testMoreBehind();
     testNoNumber();
+    testTooLarge();
 
     // the counts and the exit code
     return testResult();
