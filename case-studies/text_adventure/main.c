@@ -1,19 +1,46 @@
+#include <stdbool.h>
 #include <stdio.h>
+#include <string.h>
 
+#include "Game.h"
+#include "Line.h"
 #include "World.h"
+
+#define LINE_SIZE 32 // room for 31 characters and '\0'
 
 int main(void)
 {
     // the player starts on the beach
-    const struct Room *place = &Rooms[ROOM_BEACH];
-    printf("%s\n", place->description);
+    struct Game game = {&Rooms[ROOM_BEACH]};
+    printf("%s\n", play(&game, "look"));
 
-    // follow the pointer to the north
-    place = place->exits[DIRECTION_NORTH];
-    printf("%s\n", place->description);
+    // answer each line
+    char line[LINE_SIZE] = "";
+    while (true) {
+        // print the prompt at once, it has no new line
+        printf("Command: ");
+        fflush(stdout);
 
-    // follow the pointer to the east
-    place = place->exits[DIRECTION_EAST];
-    printf("%s\n", place->description);
+        // input must have another line
+        const enum LineType result = readLine(line, LINE_SIZE, stdin);
+        if (result == LINE_END) {
+            printf("\n");
+            break;
+        }
+
+        // line must fit into the array
+        if (result == LINE_TOO_LONG) {
+            fprintf(stderr, "Line too long.\n");
+            continue;
+        }
+
+        // check the word quit
+        if (strcmp(line, "quit") == 0) {
+            break;
+        }
+
+        // give any other line to the game
+        printf("%s\n", play(&game, line));
+    }
     return 0;
 }
