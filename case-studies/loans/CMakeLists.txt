@@ -13,6 +13,7 @@ add_executable(
     src/Command.c
     src/List.c
     src/Loan.c
+    src/Store.c
     ../../examples/common/Line.c
     ../../examples/common/Number.c
     ../../examples/common/Words.c
@@ -36,6 +37,7 @@ add_executable(
     src/Command.c
     src/List.c
     src/Loan.c
+    src/Store.c
     ../../examples/common/Number.c
     ../../examples/common/Words.c
 )
