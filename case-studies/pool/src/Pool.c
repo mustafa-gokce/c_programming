@@ -23,7 +23,11 @@ struct Pool
     union Block *firstFree; // the start of the list of free blocks
 };
 
-size_t roundUp(const size_t size)
+/*
+ * Get the size of a block for something of this size.
+ * The answer is the next multiple of the size of a union Block.
+ */
+static size_t roundUp(const size_t size)
 {
     // any usual type may start at a multiple of this
     const size_t alignment = sizeof(union Block);
