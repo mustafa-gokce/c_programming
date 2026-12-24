@@ -7,7 +7,8 @@ set(CMAKE_C_EXTENSIONS OFF)
 add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
 # program
-add_executable(lighthouse main.c World.c)
+add_executable(lighthouse main.c Game.c World.c ../../examples/common/Line.c)
+target_include_directories(lighthouse PRIVATE ../../examples/common)
 
 # tests
 enable_testing()
