@@ -8,3 +8,9 @@ add_compile_options(-pedantic-errors -Wall -Wextra -g -Werror=return-type)
 
 # program
 add_executable(pool main.c src/Pool.c)
+
+# tests
+enable_testing()
+add_executable(test_Pool tests/test_Pool.c src/Pool.c)
+target_include_directories(test_Pool PRIVATE ../../examples/common)
+add_test(NAME test_Pool COMMAND test_Pool)
