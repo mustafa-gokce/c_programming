@@ -59,6 +59,8 @@ int main(int argc, char **argv)
 	}
 
 	while (fgets(buf, LEN, fp)) {
+		if (buf[0] == '#')
+			continue;
 		p = strchr(buf, '\n');
 		if (p)
 			*p = '\0';
