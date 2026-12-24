@@ -27,9 +27,9 @@ You are on the beach.
 Command: north
 You are in the hall.
 Command: east
-You are in the kitchen.
-Command: jump
-I do not know this word.
+You are in the kitchen. There is a key.
+Command: take key
+You take the key.
 Command: quit
 ```
 
