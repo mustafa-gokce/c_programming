@@ -20,7 +20,7 @@ enum RoomType {
 struct Room
 {
     const char *description;             // text for the player
-    struct Room *exits[DIRECTION_COUNT]; // neighbors, NULL: no way
+    struct Room *exits[DIRECTION_COUNT]; // neighbours, NULL: no way
 };
 
 // declaration: defined in World.c
