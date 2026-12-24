@@ -11,3 +11,12 @@ add_executable(main
     main.c
     Color.h Color.c
 )
+
+# tests
+enable_testing()
+add_executable(test_Color
+    test_Color.c
+    Color.h Color.c
+)
+target_include_directories(test_Color PRIVATE ../048_common)
+add_test(NAME test_Color COMMAND test_Color)
