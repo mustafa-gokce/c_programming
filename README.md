@@ -14,7 +14,7 @@ cd course-code
 The last word of the first line names the folder of the copy. In the course you write your own programs in a folder
 `c_programming`, and `course-code` keeps the two apart.
 
-On Ubuntu you install Git with `sudo apt install git`. Without Git you can download a ZIP file with the newest state
+On Ubuntu you install Git with `sudo apt install git`, for Windows there is an installer on git-scm.com. Without Git you can download a ZIP file with the newest state
 from the page of the repository on GitHub, under the button "Code". The ZIP file has no tags.
 
 ## What is where
@@ -33,6 +33,7 @@ the test header `testing.h`. It is not a program of its own.
 ## Run one program
 
 You need a C99 compiler. On Ubuntu, `sudo apt install gcc cmake make` installs what this part and the next one use.
+On Windows, the package WinLibs from winlibs.com brings GCC and CMake: unpack it and add its folder `bin` to the Path.
 You need CMake 3.16 or newer. `gcc --version` and `cmake --version` show what you have.
 
 The first program stands in `lectures/005_first_program`. Start in the top folder of the copy:
@@ -120,9 +121,9 @@ CPPCHECK="$HOME/.local/cppcheck-2.22.0/bin/cppcheck" python3 tools/run_cppcheck.
 It also reads the `build` folders that you made inside `lectures/` or `case-studies/`, and reports findings in the
 files of CMake there. Delete these folders before you run it.
 
-The workflow of the repository builds and tests the programs on Ubuntu with GCC, Clang, the sanitizers and MinGW, and
-on Windows with the GCC of WinLibs. It also checks the style and runs cppcheck. The Actions page of the repository on
-GitHub shows the results.
+The workflow of the repository builds and tests the programs on Ubuntu with GCC, Clang and the sanitizers, and on
+Windows with the GCC of WinLibs. With MinGW on Ubuntu it only builds them. It also checks the style and runs cppcheck.
+The Actions page of the repository on GitHub shows the results.
 
 ## License
 
